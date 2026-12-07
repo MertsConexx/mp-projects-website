@@ -19,9 +19,9 @@ const types = {
 async function isFile(p) { try { return (await stat(p)).isFile(); } catch { return false; } }
 
 async function resolve(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath)).replace(/^([/\])+/, '');
+  const clean = normalize(decodeURIComponent(urlPath)).replace(/^[/\\]+/, '');
   const base = join(root, clean);
-  if (!base.startsWith(root.replace(/[/\]$/, '')) ) return null;
+  if (!base.startsWith(root)) return null; // no escaping the site folder
   const tries = clean === '' || base.endsWith(sep)
     ? [join(base, 'index.html')]
     : [base, base + '.html', join(base, 'index.html')];

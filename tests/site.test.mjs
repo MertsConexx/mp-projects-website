@@ -98,3 +98,14 @@ test('workflow has no one-line run: command with ": " inside (GitHub would ignor
   const bad = yml.split('\n').filter(l => /^\s*(- )?run: (?![|>])/.test(l) && /run: .*: /.test(l));
   assert.deepEqual(bad, []);
 });
+
+test('every element the page script looks up by id exists on the home page', async () => {
+  const js = await readFile(join(site, 'assets', 'js', 'main.js'), 'utf8');
+  const html = await readFile(join(site, 'index.html'), 'utf8');
+  const ids = new Set([...js.matchAll(/\$\('#([A-Za-z][\w-]*)/g)].map(m => m[1]));
+  for (const m of js.matchAll(/getElementById\('([\w-]+)'\)/g)) ids.add(m[1]);
+  const fields = /const FIELDS = \[([^\]]+)\]/.exec(js)[1].match(/'(\w+)'/g).map(s => s.slice(1, -1));
+  fields.forEach(f => ids.add(f));
+  const missing = [...ids].filter(id => !html.includes(`id="${id}"`));
+  assert.deepEqual(missing, []);
+});

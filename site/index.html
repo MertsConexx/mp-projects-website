@@ -4,307 +4,318 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MP Project Management — Local delivery partner, Garden Route</title>
-<meta name="description" content="George-based project and account management for non-local firms delivering Garden Route tenders. Your tender, delivered. Our ground.">
+<meta name="description" content="George-based project and account management for non-local firms delivering Garden Route tenders. Cost your distance in 30 seconds. Your tender, delivered. Our ground.">
+<meta name="theme-color" content="#1B2348">
+<meta property="og:title" content="MP Project Management — Your tender, delivered. Our ground.">
+<meta property="og:description" content="The George-based delivery partner for firms who win Garden Route tenders. See what distance is costing your contract.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mp-projects.co.za/">
+<link rel="icon" type="image/png" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#F3F6FB; --card:#FFFFFF; --ink:#161B2C; --ink-soft:#4C5670;
-    --line:#D2DAE8; --line-soft:#E5EAF3; --accent:#17A99B; --accent-soft:#DFF3F0;
-    --green-deep:#1B2348; --good:#149C82; --brand-grad:linear-gradient(100deg,#4F5BE8 0%,#21B6A8 100%);
-    --display:'Bricolage Grotesque',sans-serif; --body:'Spline Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
-  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-
-  .slogan-band{background:var(--brand-grad);color:#fff;text-align:center;font-weight:600;font-size:.78rem;letter-spacing:.14em;padding:8px 14px}
-  .topbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
-  .topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
-  .brand{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
-  .brand small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-  .top-contact{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);text-align:right}
-  .top-contact a{text-decoration:none}
-  .top-contact a:hover{color:var(--accent)}
-
-  .hero{padding:76px 0 60px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4F5BE8;font-weight:600;margin-bottom:18px}
-  h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.06;letter-spacing:-.02em;max-width:21ch}
-  h1 em{font-style:normal;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{margin-top:22px;max-width:56ch;color:var(--ink-soft);font-size:1.06rem}
-  .hero-actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:.92rem;padding:13px 22px;border-radius:6px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
-  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .btn-primary{background:var(--brand-grad);color:#fff}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(33,182,168,.35)}
-  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
-  .btn-ghost:hover{border-color:var(--ink)}
-  .btn-assoc{border:1px dashed #4F5BE8;color:#4F5BE8;background:transparent;font-size:.85rem}
-  .btn-assoc:hover{background:rgba(79,91,232,.06)}
-
-  .sec{padding:60px 0;border-bottom:1px solid var(--line)}
-  .sec h2{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.01em;max-width:30ch}
-  .sec-sub{margin-top:10px;color:var(--ink-soft);max-width:60ch}
-
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
-  .cost-item h3{font-weight:600;font-size:.98rem;margin-bottom:6px}
-  .cost-item p{font-size:.9rem;color:var(--ink-soft)}
-  .cost-item .tag{font-family:var(--mono);font-size:.7rem;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:10px;padding-top:10px;border-top:2px solid var(--ink)}
-
-  @media(max-width:1000px){.tiers{grid-template-columns:repeat(2,1fr)}}
-  .tier{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px;display:flex;flex-direction:column}
-  .tier h3{font-family:var(--display);font-weight:600;font-size:1.1rem}
-  .tier .price{font-family:var(--mono);font-weight:600;font-size:1.3rem;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-  .tier .per{font-size:.74rem;color:var(--ink-soft);margin-bottom:12px}
-  .tier .one{font-size:.85rem;color:var(--ink-soft);flex:1}
-  .flex-note{margin-top:16px;background:var(--green-deep);color:#C3CDE8;border-radius:10px;padding:20px 24px;font-size:.88rem}
-  .flex-note b{color:#EAF0FB;font-weight:600}
-  .tier-cta{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .mini{font-size:.75rem;color:var(--ink-soft);max-width:46ch}
-
-  .terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
-  .term .tag{font-family:var(--mono);font-size:.7rem;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:10px;padding-top:10px;border-top:2px solid var(--ink)}
-  .term h3{font-weight:600;font-size:.98rem;margin-bottom:6px}
-  .term p{font-size:.9rem;color:var(--ink-soft)}
-  .term p b{color:var(--ink);font-weight:600}
-
-  .coverage{background:var(--green-deep);color:#EAF0FB;border-bottom:none}
-  .coverage h2{color:#EAF0FB}
-  .coverage .sec-sub{color:#9AA8CF}
-  .route{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:.85rem;font-weight:600}
-  .route span{padding:10px 16px;border:1px solid rgba(237,243,236,.25);border-radius:6px;background:rgba(237,243,236,.06)}
-  .route i{font-style:normal;color:var(--accent);padding:0 10px}
-  .coverage .mini{color:#9AA8CF;margin-top:18px;display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
-
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:8px;align-items:start}
-  .about p{font-size:.95rem;color:var(--ink-soft);margin-top:16px}
-  .facts{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .fact{display:flex;justify-content:space-between;gap:14px;padding:13px 20px;border-top:1px solid var(--line-soft);font-size:.85rem}
-  .fact:first-child{border-top:none}
-  .fact b{font-family:var(--mono);font-weight:600;text-align:right}
-
-  .sheet{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(22,40,31,.04)}
-  .sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 22px;background:var(--green-deep);color:#EAF0FB;flex-wrap:wrap}
-  .sheet-head .t{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-  .sheet-head .r{font-family:var(--mono);font-size:.72rem;color:#9AA8CF}
-  .row{display:grid;grid-template-columns:34px 1fr 220px 130px;align-items:center;gap:14px;padding:13px 22px;border-top:1px solid var(--line-soft)}
-  .row:first-of-type{border-top:none}
-  .row .no{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
-  .row .desc b{font-weight:600;font-size:.93rem;display:block}
-  .row .desc span{font-size:.78rem;color:var(--ink-soft)}
-  .row .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .row .amt{font-family:var(--mono);font-weight:600;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}
-  .row.subtle .amt{color:var(--ink-soft);font-weight:400}
-  input[type=number], select{font-family:var(--mono);font-size:.85rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:7px 9px;width:110px}
-  input[type=number]:focus, select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-  select{width:auto;max-width:200px}
-  .mini{font-size:.72rem;color:var(--ink-soft)}
-  .toggle-row{display:flex;align-items:center;gap:8px}
-  input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-  .row-total{background:var(--accent-soft);border-top:2px solid var(--ink)}
-  .row-total .desc b{font-size:1rem}
-  .row-total .amt{font-size:1.25rem;color:var(--accent)}
-
-  /* comparison */
-  .compare{padding:26px 22px;border-top:1px solid var(--line)}
-  .compare h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:18px}
-  .bar-row{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:14px;margin-bottom:12px}
-  .bar-row .lbl{font-size:.86rem;font-weight:600}
-  .bar-row .lbl small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
-  .bar-track{background:var(--paper);border-radius:4px;height:26px;position:relative;overflow:hidden}
-  .bar-fill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-  .bar-diy .bar-fill{background:var(--ink)}
-  .bar-tier .bar-fill{background:var(--good)}
-  .bar-tier.rec .bar-fill{background:var(--brand-grad)}
-  .bar-row .val{font-family:var(--mono);font-weight:600;font-size:.88rem;text-align:right;font-variant-numeric:tabular-nums}
-  .verdict{margin-top:18px;padding:16px 18px;background:var(--paper);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.95rem}
-  .verdict b{font-weight:600}
-  .verdict .save{font-family:var(--mono);color:var(--good);font-weight:600}
-  .capture{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .capture .mini{max-width:46ch}
-
-
-  .feature-client{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .feature-client + .feature-client{margin-top:16px}
-  .feature-client .fc-head{background:var(--green-deep);color:#EAF0FB;padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .feature-client .fc-head .fc-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#9AA8CF}
-  .feature-client .fc-head .fc-name{font-family:var(--display);font-weight:600;font-size:1.15rem}
-  .feature-client .fc-body{padding:24px}
-  .feature-client .fc-body p{font-size:.92rem;color:var(--ink-soft);max-width:70ch}
-  .feature-client .fc-body p + p{margin-top:12px}
-  .feature-client .fc-body b{color:var(--ink);font-weight:600}
-  .fc-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
-  .fc-meta div{font-size:.8rem}
-  .fc-meta .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:3px}
-  .fc-meta .v{font-weight:600}
-  .fc-quote{margin-top:18px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.9rem;font-style:italic;color:var(--ink-soft)}
-  .clients-note{font-size:.8rem;color:var(--ink-soft);margin-top:22px}
-
-  .cta{padding:70px 0}
-  .cta-card{background:var(--green-deep);color:#EAF0FB;border-radius:12px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-  .cta-card h2{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.01em;max-width:24ch}
-  .cta-card p{margin-top:10px;color:#9AA8CF;font-size:.92rem;max-width:44ch}
-  .cta-contact{font-family:var(--mono);font-size:.85rem;margin-top:14px;color:#EAF0FB}
-  .cta-contact a{text-decoration:underline;text-underline-offset:3px}
-  .cta-contact a:hover{color:var(--accent)}
-  footer{padding:26px 0;font-size:.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-  @media(max-width:820px){
-    .grid3,.tiers,.terms-grid,.about{grid-template-columns:1fr}
-    .row{grid-template-columns:26px 1fr;grid-template-rows:auto auto;row-gap:8px}
-    .row .ctrl{grid-column:2}
-    .row .amt{grid-column:2;text-align:left}
-    .bar-row{grid-template-columns:110px 1fr 100px}
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
-<div class="topbar"><div class="wrap topbar-inner">
-  <div class="brand" style="display:flex;align-items:center;gap:11px">
-    <img src="data:image/png;base64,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" alt="MP logo" style="height:30px;width:auto">
-    <span>MP Project Management (Pty) Ltd<small>Project consulting · George, Garden Route</small></span>
-  </div>
-  <div class="top-contact"><a href="mailto:mpheifferprojects@gmail.com">mpheifferprojects@gmail.com</a><br><a href="tel:+27781740616" id="topPhone">+27 78 174 0616</a></div>
-</div></div>
 <div class="slogan-band">Where Ideas Meet Implementation</div>
-
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">Project &amp; account management · Garden Route</div>
-  <h1>Your tender, delivered. <em>Our ground.</em></h1>
-  <p>MP Project Management is the George-based delivery partner for firms from Johannesburg, Cape Town and beyond who win Garden Route tenders. We run the local ground game — subcontractors, municipal sign-offs, site presence — so your programme holds without your PM living on the N2.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="#worksheet">Cost your distance →</a>
-    <a class="btn btn-ghost" href="#services">How we work</a>
-    <a class="btn btn-assoc" href="/associates">For professionals: join our panel →</a>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MP Project Management, home">
+      <img src="/assets/img/logo.png" alt="MP logo" width="119" height="53">
+      <span>MP Project Management<small>Project consulting · George</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#cost">Cost your distance</a>
+      <a href="#coverage">Where we work</a>
+      <a href="#services">Support</a>
+      <a href="#clients">Clients</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Book a call</a>
+    </nav>
   </div>
-</div></section>
+</header>
 
-<section class="sec"><div class="wrap">
-  <h2>Built for firms delivering far from head office</h2>
-  <div class="grid3">
-    <div class="cost-item"><span class="tag">Who</span><h3>Non-local tender winners</h3><p>JHB and CPT contractors, engineers and service firms awarded municipal or provincial work between Mossel Bay and Plettenberg Bay — with no permanent footprint here.</p></div>
-    <div class="cost-item"><span class="tag">Problem</span><h3>Distance eats margin</h3><p>Flights, nights away, a PM's lost delivery days, and subcontractors drifting between visits. The costs are real, recurring, and mostly invisible until close-out.</p></div>
-    <div class="cost-item"><span class="tag">Answer</span><h3>One local point of accountability</h3><p>A senior presence in George who attends, coordinates, chases sign-offs and reports weekly — so your team travels only when it genuinely adds value.</p></div>
+<main id="main">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="heroLine" x1="0" x2="1"><stop offset="0" stop-color="#4F5BE8"/><stop offset="1" stop-color="#21B6A8"/></linearGradient>
+      </defs>
+      <path class="hero-route" d="M-20 500 C 180 470, 300 440, 470 468 S 760 520, 900 430 S 1100 330, 1240 350" fill="none" stroke="url(#heroLine)" stroke-width="3" stroke-linecap="round"/>
+      <circle class="hero-dot" cx="470" cy="468" r="7"/>
+      <circle class="hero-dot" cx="900" cy="430" r="7"/>
+      <circle class="hero-dot pulse" cx="690" cy="492" r="9"/>
+    </svg>
   </div>
-</div></section>
-
-<section class="sec" id="worksheet"><div class="wrap">
-  <h2>The distance cost worksheet</h2>
-  <p class="sec-sub">Adjust the figures to match your own numbers — everything recalculates live. Defaults are conservative, based on typical JHB/CPT-to-George delivery patterns.</p>
-
-  <div class="sheet">
-    <div class="sheet-head"><span class="t">Bill of distance costs — monthly</span><span class="r" id="sheetRef">Item 1–6 · ZAR</span></div>
-
-    <div class="row">
-      <span class="no">1.0</span>
-      <div class="desc"><b>Site visits per month</b><span>How often someone senior must be on the ground</span></div>
-      <div class="ctrl"><select id="trips"><option value="1">1 visit</option><option value="2" selected>2 visits</option><option value="3">3 visits</option><option value="4">4 visits (weekly)</option></select></div>
-      <div class="amt subtle" id="tripsNote">×2</div>
-    </div>
-
-    <div class="row">
-      <span class="no">1.1</span>
-      <div class="desc"><b>Flights &amp; car hire, per visit</b><span>Return flight to George + rental. JHB ±R4 500 · CPT ±R2 800</span></div>
-      <div class="ctrl">R <input type="number" id="flight" value="5500" min="0" step="100" aria-label="Flight and car hire cost per visit"></div>
-      <div class="amt" id="flightAmt">R 11 000</div>
-    </div>
-
-    <div class="row">
-      <span class="no">1.2</span>
-      <div class="desc"><b>Accommodation &amp; subsistence</b><span>Nights per visit × rate per night</span></div>
-      <div class="ctrl"><input type="number" id="nights" value="2" min="0" step="1" style="width:64px" aria-label="Nights per visit"> <span class="mini">nights ×</span> R <input type="number" id="nightRate" value="1400" min="0" step="100" aria-label="Rate per night"></div>
-      <div class="amt" id="accomAmt">R 5 600</div>
-    </div>
-
-    <div class="row">
-      <span class="no">1.3</span>
-      <div class="desc"><b>PM's lost delivery days</b><span>Travel + on-site days your PM isn't doing their real job</span></div>
-      <div class="ctrl"><input type="number" id="pmDays" value="2" min="0" step="0.5" style="width:64px" aria-label="Days per visit"> <span class="mini">days ×</span> R <input type="number" id="pmRate" value="6500" min="0" step="250" aria-label="Cost per PM day"><span class="mini">/day</span></div>
-      <div class="amt" id="pmAmt">R 26 000</div>
-    </div>
-
-    <div class="row">
-      <span class="no">2.0</span>
-      <div class="desc"><b>Local office overhead</b><span>Only if you'd otherwise open a satellite office: rental, connectivity, admin body — setup amortised over 12 months</span></div>
-      <div class="ctrl">
-        <span class="toggle-row"><input type="checkbox" id="officeOn" aria-label="Include local office costs"><label for="officeOn" class="mini">include</label></span>
-        <span id="officeFields" style="display:none">R <input type="number" id="officeMonthly" value="18000" min="0" step="500" aria-label="Monthly office cost"> <span class="mini">/mo + setup</span> R <input type="number" id="officeSetup" value="60000" min="0" step="5000" aria-label="Once-off setup cost"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">Project &amp; account management · Garden Route</div>
+      <h1 class="reveal">Your tender, delivered. <em>Our ground.</em></h1>
+      <p class="reveal">MP Project Management is the George-based delivery partner for firms from Johannesburg, Cape Town and beyond who win Garden Route tenders. We run the local ground game — subcontractors, municipal sign-offs, site presence — so your programme holds without your PM living on the N2.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary btn-lg" href="#cost">Cost your distance →</a>
+        <a class="btn btn-ghost" href="#services">How we work</a>
       </div>
-      <div class="amt" id="officeAmt">R 0</div>
+      <a class="assoc-link reveal" href="/associates">For professionals: join our associate panel →</a>
+    </div>
+    <aside class="hero-card reveal" aria-label="Example cost of distance">
+      <div class="hc-head"><span class="dot"></span>Live estimate</div>
+      <p class="hc-q">A Johannesburg PM visiting a George site <b>twice a month</b> costs your contract about</p>
+      <div class="hc-num"><span id="heroNum">R 72 600</span><small>/ month</small></div>
+      <div class="hc-bar"><span id="heroBar"></span></div>
+      <p class="hc-foot">Local support from <b>R 10 000 / month</b>. <a href="#cost">Run your own numbers →</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec strip">
+  <div class="wrap grid3">
+    <div class="cost-item reveal"><span class="tag">Who</span><h3>Non-local tender winners</h3><p>JHB and CPT contractors, engineers and service firms awarded municipal or provincial work between Mossel Bay and Plettenberg Bay — with no permanent footprint here.</p></div>
+    <div class="cost-item reveal"><span class="tag">Problem</span><h3>Distance eats margin</h3><p>Flights, nights away, a PM's lost delivery days, and subcontractors drifting between visits. The costs are real, recurring, and mostly invisible until close-out.</p></div>
+    <div class="cost-item reveal"><span class="tag">Answer</span><h3>One local point of accountability</h3><p>A senior presence in George who attends, coordinates, chases sign-offs and reports weekly — so your team travels only when it genuinely adds value.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The distance cost calculator</span>
+      <h2>What is distance costing your contract?</h2>
+      <p class="sec-sub">Three taps for a first answer. Then open the worksheet and put in your own numbers — everything recalculates live. Defaults are conservative estimates for delivery from head office to the Garden Route.</p>
     </div>
 
-    <div class="row">
-      <span class="no">3.0</span>
-      <div class="desc"><b>Subcontractor &amp; coordination leakage</b><span>Rework, idle time, missed sign-offs — as a % of monthly contract value</span></div>
-      <div class="ctrl">R <input type="number" id="contractVal" value="1500000" min="0" step="50000" style="width:140px" aria-label="Monthly contract value"> <span class="mini">/mo ×</span> <input type="number" id="leakPct" value="2" min="0" max="15" step="0.5" style="width:64px" aria-label="Leakage percent"><span class="mini">%</span></div>
-      <div class="amt" id="leakAmt">R 30 000</div>
-    </div>
+    <div class="calc reveal">
+      <div class="calc-inputs">
+        <fieldset class="pick">
+          <legend><span class="step">1</span> Where is your head office?</legend>
+          <div class="chips" id="officeChips" role="radiogroup" aria-label="Head office"></div>
+          <p class="hint" id="officeHow"></p>
+        </fieldset>
+        <fieldset class="pick">
+          <legend><span class="step">2</span> Where is the site?</legend>
+          <div class="chips" id="townChips" role="radiogroup" aria-label="Site town"></div>
+          <p class="hint" id="townHow"></p>
+        </fieldset>
+        <fieldset class="pick">
+          <legend><span class="step">3</span> How often must someone senior be on site?</legend>
+          <div class="seg" id="tripSeg" role="radiogroup" aria-label="Site visits per month">
+            <button type="button" role="radio" data-trips="1">1× a month</button>
+            <button type="button" role="radio" data-trips="2">2×</button>
+            <button type="button" role="radio" data-trips="3">3×</button>
+            <button type="button" role="radio" data-trips="4">Weekly</button>
+          </div>
+        </fieldset>
 
-    <div class="row row-total">
-      <span class="no">Σ</span>
-      <div class="desc"><b>Your monthly cost of distance</b><span id="totalNote">Excluding programme-delay penalties and client-relationship damage</span></div>
-      <div></div>
-      <div class="amt" id="totalAmt">R 72 600</div>
-    </div>
+        <details class="sheet" id="sheet">
+          <summary><span>Adjust the numbers</span><small>the full worksheet, line by line</small></summary>
+          <div class="sheet-body">
+            <div class="row">
+              <span class="no">1.1</span>
+              <label class="desc" for="flight"><b>Travel per visit</b><span>Return flight + car hire, or road costs</span></label>
+              <div class="ctrl">R <input type="number" id="flight" min="0" step="100" inputmode="numeric"></div>
+              <div class="amt" data-line="travel">–</div>
+            </div>
+            <div class="row">
+              <span class="no">1.2</span>
+              <label class="desc" for="nights"><b>Accommodation &amp; subsistence</b><span>Nights per visit × rate per night</span></label>
+              <div class="ctrl"><input type="number" id="nights" min="0" step="1" class="sm" aria-label="Nights per visit"> <span class="mini">nights ×</span> R <input type="number" id="nightRate" min="0" step="100" aria-label="Rate per night" inputmode="numeric"></div>
+              <div class="amt" data-line="stay">–</div>
+            </div>
+            <div class="row">
+              <span class="no">1.3</span>
+              <label class="desc" for="pmDays"><b>PM's lost delivery days</b><span>Travel + on-site days your PM isn't doing their real job</span></label>
+              <div class="ctrl"><input type="number" id="pmDays" min="0" step="0.5" class="sm" aria-label="Days per visit"> <span class="mini">days ×</span> R <input type="number" id="pmRate" min="0" step="250" aria-label="Cost per PM day" inputmode="numeric"><span class="mini">/day</span></div>
+              <div class="amt" data-line="pmTime">–</div>
+            </div>
+            <div class="row">
+              <span class="no">2.0</span>
+              <div class="desc"><b>Local office overhead</b><span>Only if you'd otherwise open a satellite office: rental, connectivity, admin — set-up spread over 12 months</span></div>
+              <div class="ctrl">
+                <label class="switch"><input type="checkbox" id="officeOn"><span></span> include</label>
+                <span id="officeFields" hidden>R <input type="number" id="officeMonthly" min="0" step="500" aria-label="Monthly office cost" inputmode="numeric"> <span class="mini">/mo + set-up</span> R <input type="number" id="officeSetup" min="0" step="5000" aria-label="Once-off set-up cost" inputmode="numeric"></span>
+              </div>
+              <div class="amt" data-line="office">–</div>
+            </div>
+            <div class="row">
+              <span class="no">3.0</span>
+              <label class="desc" for="contractVal"><b>Subcontractor &amp; coordination leakage</b><span>Rework, idle time, missed sign-offs — as a % of monthly contract value</span></label>
+              <div class="ctrl">R <input type="number" id="contractVal" min="0" step="50000" class="lg" inputmode="numeric"> <span class="mini">/mo ×</span> <input type="number" id="leakPct" min="0" max="15" step="0.5" class="sm" aria-label="Leakage percent"><span class="mini">%</span></div>
+              <div class="amt" data-line="leakage">–</div>
+            </div>
+            <button type="button" class="reset" id="resetBtn">Reset to the estimates</button>
+          </div>
+        </details>
+      </div>
 
-    <div class="compare">
-      <h3>Against a dedicated local delivery partner</h3>
-      <div class="bar-row bar-diy"><div class="lbl">Doing it remotely<small>your worksheet total</small></div><div class="bar-track"><div class="bar-fill" id="barDiy" style="width:100%"></div></div><div class="val" id="valDiy">R 72 600</div></div>
-      <div class="bar-row bar-tier rec" id="rowLocal"><div class="lbl">Local partner<small>from R10 000 / month</small></div><div class="bar-track"><div class="bar-fill" id="barLocal"></div></div><div class="val" id="valLocal">from R 10 000</div></div>
-      <div class="verdict" id="verdict"></div>
-      <div class="capture"><a class="btn btn-primary" id="emailNumbers" href="#">Email me these numbers</a><span class="mini">Opens an email to us with your worksheet figures attached — we'll reply with a firmed-up comparison and the right level of support for your contract.</span></div>
+      <div class="calc-result" aria-live="polite">
+        <div class="res-label">Your monthly cost of distance</div>
+        <div class="res-total" id="total">R 72 600</div>
+        <div class="stack" id="stack" aria-hidden="true">
+          <span data-k="travel"></span><span data-k="stay"></span><span data-k="pmTime"></span><span data-k="office"></span><span data-k="leakage"></span>
+        </div>
+        <ul class="legend" id="legend">
+          <li data-k="travel"><i></i>Travel<b>–</b></li>
+          <li data-k="stay"><i></i>Accommodation<b>–</b></li>
+          <li data-k="pmTime"><i></i>PM's lost days<b>–</b></li>
+          <li data-k="office"><i></i>Local office<b>–</b></li>
+          <li data-k="leakage"><i></i>Leakage<b>–</b></li>
+        </ul>
+
+        <div class="months">
+          <label for="months">Over a contract of <output id="monthsOut">12</output> months</label>
+          <input type="range" id="months" min="1" max="36" step="1">
+        </div>
+
+        <div class="compare">
+          <div class="bar-row"><div class="lbl">Delivering remotely</div><div class="bar-track"><div class="bar-fill diy" id="barDiy"></div></div><div class="val" id="valDiy">–</div></div>
+          <div class="bar-row"><div class="lbl">Local partner <small>from</small></div><div class="bar-track"><div class="bar-fill local" id="barLocal"></div></div><div class="val" id="valLocal">–</div></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+
+        <div class="res-actions">
+          <a class="btn btn-primary" id="emailNumbers" href="#">Email me these numbers</a>
+          <a class="btn btn-wa" id="waNumbers" href="#" target="_blank" rel="noopener">Discuss on WhatsApp</a>
+          <button type="button" class="btn btn-ghost-dark" id="shareBtn">Copy share link</button>
+        </div>
+        <p class="mini fine">Excludes programme-delay penalties and client-relationship damage. Retainer figures excl. VAT; a formal quote follows scoping. The share link holds only these numbers.</p>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec" id="services"><div class="wrap">
-  <h2>Support scaled to your contract</h2>
-  <p class="sec-sub">We don't sell a fixed package off the shelf. Retainers start from R10 000 a month and scale to how much of the delivery burden you want off your desk — priced to your contract after a short scoping conversation.</p>
-  <div class="grid3">
-    <div class="cost-item"><span class="tag">Lighter</span><h3>Eyes &amp; ears on the ground</h3><p>Local ops coordination, site presence, deliveries and subcontractor scheduling, with regular reporting to your head office. You keep running the project.</p></div>
-    <div class="cost-item"><span class="tag">Active</span><h3>We run the ground game</h3><p>Subcontractor coordination and quality, municipal liaison and sign-offs chased to done, programme and cost tracking, fast issue escalation.</p></div>
-    <div class="cost-item"><span class="tag">Embedded</span><h3>A senior presence on site</h3><p>An account manager on site most of the week, full stakeholder and client-relationship management, claims, variations and close-out support.</p></div>
-  </div>
-  <div class="flex-note"><b>Flexible where you need it.</b> Beyond monthly retainers, we take on once-off Special Projects — audits, stalled sign-offs, close-out support — and build custom arrangements around your scope or an existing budget. Cost your distance in the worksheet above, then let's scope the right fit on a call.</div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>How we're measured</h2>
-  <div class="terms-grid">
-    <div class="term">
-      <span class="tag">Alignment</span>
-      <h3>One scoreboard</h3>
-      <p>KPIs are agreed jointly at handover and <b>aligned to the KPIs the municipality has set for your contract</b>. What your client measures you on is what you measure us on.</p>
+<section class="sec coverage" id="coverage">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Where we operate</span>
+      <h2>Based in George — the centre of the corridor.</h2>
+      <p class="sec-sub">Working municipal relationships from Mossel Bay to Plettenberg Bay, and over the Outeniqua Pass into the Klein Karoo. Tap a town.</p>
     </div>
-    <div class="term">
-      <span class="tag">Principle</span>
-      <h3>Output, not hours</h3>
-      <p>MP Project Management is measured on delivered outputs, not timesheets — sign-offs achieved, milestones held, issues closed. <b>Shared value, shared accountability.</b></p>
+    <div class="map-wrap reveal">
+      <svg class="map" id="map" viewBox="0 50 1000 370" role="group" aria-label="Map of the Garden Route and Klein Karoo towns we cover">
+        <defs>
+          <linearGradient id="mapRoute" x1="0" x2="1"><stop offset="0" stop-color="#4F5BE8"/><stop offset="1" stop-color="#21B6A8"/></linearGradient>
+          <pattern id="sea" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q3.5 4 7 7 T14 7" fill="none" stroke="rgba(154,168,207,.16)" stroke-width="1"/></pattern>
+        </defs>
+        <path class="sea" d="M0 352 C 80 340, 200 352, 300 360 C 340 372, 370 380, 400 340 C 440 316, 470 306, 520 312 C 600 322, 650 340, 700 336 C 760 332, 790 344, 820 336 C 880 330, 940 350, 1000 344 L1000 420 L0 420 Z" fill="url(#sea)"/>
+        <path class="coast" d="M0 352 C 80 340, 200 352, 300 360 C 340 372, 370 380, 400 340 C 440 316, 470 306, 520 312 C 600 322, 650 340, 700 336 C 760 332, 790 344, 820 336 C 880 330, 940 350, 1000 344" fill="none"/>
+        <path class="mountains" d="M60 220 L110 190 L150 214 L210 176 L260 206 L320 170 L380 204 L430 178 L480 210 L540 184 L600 214 L660 190 L720 218 L790 196 L860 226 L940 204" fill="none"/>
+        <text class="range-lbl" x="640" y="176">Outeniqua Mountains</text>
+        <text class="sea-lbl" x="560" y="400">Indian Ocean</text>
+        <g id="mapLinks"></g>
+        <g id="mapTowns"></g>
+      </svg>
+      <div class="map-card" id="mapCard" aria-live="polite">
+        <span class="mc-k">Town</span>
+        <h3 id="mcName">George</h3>
+        <p id="mcMuni">George Municipality</p>
+        <div class="mc-stats">
+          <div><span class="mc-k">From George</span><b id="mcKm">Home base</b></div>
+          <div><span class="mc-k">Drive</span><b id="mcMin">–</b></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="mcCost">Cost a site here →</button>
+        <p class="mini">Distances and drive times are approximate.</p>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec coverage"><div class="wrap">
-  <h2>Where we operate</h2>
-  <p class="sec-sub">Based in George — the centre of the corridor — with working municipal relationships along it.</p>
-  <div class="route">
-    <span>Mossel Bay</span><i>→</i><span>George</span><i>→</i><span>Wilderness</span><i>→</i><span>Knysna</span><i>→</i><span>Plettenberg Bay</span>
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Support scaled to your contract</span>
+      <h2>How much of the ground game do you want off your desk?</h2>
+      <p class="sec-sub">We don't sell a fixed package off the shelf. Retainers start from R10 000 a month and scale with the delivery burden we carry — priced to your contract after a short scoping conversation.</p>
+    </div>
+    <div class="levels reveal">
+      <div class="level-tabs" role="tablist" aria-label="Support levels">
+        <button role="tab" id="tab-lighter" aria-controls="pane-lighter" aria-selected="true">Lighter</button>
+        <button role="tab" id="tab-active" aria-controls="pane-active" aria-selected="false" tabindex="-1">Active</button>
+        <button role="tab" id="tab-embedded" aria-controls="pane-embedded" aria-selected="false" tabindex="-1">Embedded</button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+      <div class="level-pane" role="tabpanel" id="pane-lighter" aria-labelledby="tab-lighter">
+        <div><h3>Eyes &amp; ears on the ground</h3><p>You keep running the project. We're your local presence and report back regularly.</p></div>
+        <ul class="ticks"><li>Local ops coordination</li><li>Site presence and deliveries</li><li>Subcontractor scheduling</li><li>Regular reporting to head office</li></ul>
+      </div>
+      <div class="level-pane" role="tabpanel" id="pane-active" aria-labelledby="tab-active" hidden>
+        <div><h3>We run the ground game</h3><p>Your team sets direction; we drive delivery on site and with the municipality.</p></div>
+        <ul class="ticks"><li>Subcontractor coordination and quality</li><li>Municipal liaison and sign-offs chased to done</li><li>Programme and cost tracking</li><li>Fast issue escalation</li></ul>
+      </div>
+      <div class="level-pane" role="tabpanel" id="pane-embedded" aria-labelledby="tab-embedded" hidden>
+        <div><h3>A senior presence on site</h3><p>An account manager on site most of the week, standing in for your team locally.</p></div>
+        <ul class="ticks"><li>On site most of the week</li><li>Full stakeholder and client-relationship management</li><li>Claims and variations</li><li>Close-out support</li></ul>
+      </div>
+    </div>
+    <div class="flex-note reveal"><b>Flexible where you need it.</b> Beyond monthly retainers, we take on once-off Special Projects — audits, stalled sign-offs, close-out support — and build custom arrangements around your scope or an existing budget.</div>
+
+    <div class="timeline reveal" aria-label="How an engagement runs">
+      <div class="tl-step"><span class="n">01</span><h3>Award &amp; handover</h3><p>A short scoping call, then we agree the scope, reporting rhythm and who we answer to.</p></div>
+      <div class="tl-step"><span class="n">02</span><h3>One scoreboard</h3><p>KPIs agreed jointly and <b>aligned to the KPIs the municipality has set for your contract</b>.</p></div>
+      <div class="tl-step"><span class="n">03</span><h3>The ground game</h3><p>On site, chasing sign-offs and subcontractors, reporting weekly. You travel only when it adds value.</p></div>
+      <div class="tl-step"><span class="n">04</span><h3>Close-out</h3><p>Measured on delivered outputs, not timesheets — sign-offs achieved, milestones held, issues closed.</p></div>
+    </div>
   </div>
-  <span class="mini">+ Klein Karoo: Oudtshoorn · Hessequa · Kannaland</span>
-</div></section>
+</section>
 
-<section class="sec"><div class="wrap">
-  <h2>A registered local partner, not a middleman</h2>
-  <div class="about">
-    <div>
+<section class="sec" id="clients">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Firms we've delivered for</span>
+      <h2>Real contracts, run on the ground.</h2>
+      <p class="sec-sub">From George municipal programmes to data-centre builds in George and Cape Town. Exactly the remote-delivery challenge this page describes.</p>
+    </div>
+    <div class="clients">
+      <article class="client reveal">
+        <div class="c-top"><span class="c-tag">GO GEORGE bus-fleet cameras</span><h3>TMT Services and Supplies (Pty) Ltd</h3></div>
+        <dl class="c-meta"><div><dt>Client base</dt><dd>Cape Town</dd></div><div><dt>Contract</dt><dd>George Municipality · T/ING/002/2023</dd></div><div><dt>Our role</dt><dd>Local project consulting</dd></div></dl>
+        <details><summary>Read the story</summary>
+          <p><b>TMT</b> (trading as Traffic Management Technologies) is one of South Africa's leading transport, safety and mobility technology firms — a Level 1 B-BBEE contributor with more than two decades delivering smart-city and enforcement systems nationwide, based in Century City, Cape Town.</p>
+          <p>Under George Municipality tender <b>T/ING/002/2023</b> — the supply, repair and maintenance of camera units for the GO GEORGE bus fleet over a two-year period — MP Project Management provided <b>local project consulting on the ground in George</b>: the on-site coordination, municipal liaison and delivery support that keeps a Cape Town-run programme moving without a permanent local office.</p>
+        </details>
+      </article>
+      <article class="client reveal">
+        <div class="c-top"><span class="c-tag">George municipal network &amp; biometrics</span><h3>Infrastructure Solutions</h3></div>
+        <dl class="c-meta"><div><dt>Client base</dt><dd>Cape Town</dd></div><div><dt>Contract</dt><dd>George Municipality · GM FIN025/2024</dd></div><div><dt>Our role</dt><dd>Local project consulting</dd></div></dl>
+        <details><summary>Read the story</summary>
+          <p><b>Infrastructure Solutions</b> is a Cape Town-based IT infrastructure provider delivering network and security-systems services to clients across the Western Cape.</p>
+          <p>Under George Municipality contract <b>GM FIN025/2024</b> — biometrics and network services across all George municipal sites, running to 30 June 2027 — MP Project Management provided <b>local project consulting</b>, supporting on-the-ground delivery and municipal coordination for a Cape Town-run contract spread across multiple sites in George.</p>
+        </details>
+      </article>
+      <article class="client reveal">
+        <div class="c-top"><span class="c-tag">Data-centre projects</span><h3>Wesco (Anixter) · formerly Rahi Systems</h3></div>
+        <dl class="c-meta"><div><dt>Locations</dt><dd>George · Cape Town · Johannesburg</dd></div><div><dt>Sector</dt><dd>Data-centre infrastructure</dd></div><div><dt>Our role</dt><dd>Project management</dd></div></dl>
+        <details><summary>Read the story</summary>
+          <p><b>Wesco International</b> (NYSE: WCC) is a Fortune 500 global infrastructure and supply-chain solutions group; its <b>Anixter</b> business — which absorbed the global data-centre specialist <b>Rahi Systems</b> — delivers hyperscale and enterprise data-centre solutions worldwide.</p>
+          <p>MP Project Management provided <b>project management on various data-centre projects</b> for the team (formerly Rahi Systems), across sites in <b>George, Cape Town and Johannesburg</b> — coordinating multi-site infrastructure builds on the ground for an international integrator operating far from its base.</p>
+        </details>
+      </article>
+    </div>
+    <p class="clients-note reveal">Are you a past client of MP Project Management? We'd value a short review — reach us on WhatsApp or email below.</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="kicker">About us</span>
+      <h2>A registered local partner, not a middleman.</h2>
       <p>MP Project Management (Pty) Ltd has been in business since 2020, based in Heatherlands, George. The company is director-led: the person accountable for your contract's ground game is senior enough to sit in a municipal meeting on your behalf and be taken seriously.</p>
       <p>We work for you — the contract holder. We don't take equity in your tender, we don't mark up your subcontractors, and we tell you honestly what a scope buys and what it doesn't.</p>
+      <div class="stats">
+        <div><b data-since="2020">6</b><span>years on the Garden Route</span></div>
+        <div><b>8</b><span>towns covered from George</span></div>
+        <div><b>R10k</b><span>retainers from, per month</span></div>
+      </div>
     </div>
-    <div class="facts">
+    <div class="facts reveal">
       <div class="fact"><span>Registered entity</span><b>MP Project Management (Pty) Ltd</b></div>
       <div class="fact"><span>Registration number</span><b>2020/695710/07</b></div>
       <div class="fact"><span>In business since</span><b>September 2020</b></div>
@@ -312,177 +323,30 @@
       <div class="fact"><span>Engagement model</span><b>Monthly retainer · output-based</b></div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec"><div class="wrap">
-  <h2>Firms we've delivered for</h2>
-  <p class="sec-sub">Real contracts, run on the ground — from George municipal programmes to data-centre builds in George and Cape Town. Exactly the remote-delivery challenge this page describes.</p>
-
-  <div class="feature-client">
-    <div class="fc-head">
-      <span class="fc-name">TMT Services and Supplies (Pty) Ltd</span>
-      <span class="fc-tag">Client · GO GEORGE bus-fleet cameras</span>
-    </div>
-    <div class="fc-body">
-      <p><b>TMT</b> (trading as Traffic Management Technologies) is one of South Africa's leading transport, safety and mobility technology firms — a Level 1 B-BBEE contributor with more than two decades delivering smart-city and enforcement systems nationwide, based in Century City, Cape Town.</p>
-      <p>Under George Municipality tender <b>T/ING/002/2023</b> — the supply, repair and maintenance of camera units for the GO GEORGE bus fleet over a two-year period — MP Project Management provided <b>local project consulting on the ground in George</b>: the on-site coordination, municipal liaison and delivery support that keeps a Cape Town-run programme moving without a permanent local office.</p>
-      <div class="fc-meta">
-        <div><span class="k">Client base</span><span class="v">Cape Town</span></div>
-        <div><span class="k">Contract</span><span class="v">George Municipality · T/ING/002/2023</span></div>
-        <div><span class="k">Our role</span><span class="v">Local project consulting</span></div>
-        <div><span class="k">Sector</span><span class="v">Transport safety tech</span></div>
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <div>
+        <h2>Won something down here? Let's talk before your first site visit.</h2>
+        <p>Book a 20-minute discovery video call on WhatsApp — or contact us by email or mobile. Either way, we'll tell you what your distance is currently costing you.</p>
+        <div class="cta-contact"><a href="mailto:mpheifferprojects@gmail.com">mpheifferprojects@gmail.com</a> · <a href="tel:+27781740616">+27 78 174 0616</a></div>
       </div>
-      <!-- When TMT provides a review, add it here:
-      <div class="fc-quote">"Their quote about working with you."  — Name, Role, TMT</div>
-      -->
+      <a class="btn btn-primary btn-lg" href="https://wa.me/27781740616?text=Hi%20Merton%2C%20I%27d%20like%20to%20book%20a%2020-minute%20discovery%20video%20call%20about%20local%20delivery%20support%20on%20the%20Garden%20Route.%0AName%20%26%20role%3A%20%0ACompany%3A%20%0ATender%20ref%20(if%20awarded)%3A%20%0APreferred%20times%3A%20" target="_blank" rel="noopener">Book a call on WhatsApp</a>
     </div>
   </div>
+</section>
 
-  <div class="feature-client">
-    <div class="fc-head">
-      <span class="fc-name">Infrastructure Solutions</span>
-      <span class="fc-tag">Client · George municipal network &amp; biometrics</span>
-    </div>
-    <div class="fc-body">
-      <p><b>Infrastructure Solutions</b> is a Cape Town-based IT infrastructure provider delivering network and security-systems services to clients across the Western Cape.</p>
-      <p>Under George Municipality contract <b>GM FIN025/2024</b> — biometrics and network services across all George municipal sites, running to 30 June 2027 — MP Project Management provided <b>local project consulting</b>, supporting on-the-ground delivery and municipal coordination for a Cape Town-run contract spread across multiple sites in George.</p>
-      <div class="fc-meta">
-        <div><span class="k">Client base</span><span class="v">Cape Town</span></div>
-        <div><span class="k">Contract</span><span class="v">George Municipality · GM FIN025/2024</span></div>
-        <div><span class="k">Our role</span><span class="v">Local project consulting</span></div>
-        <div><span class="k">Sector</span><span class="v">Network &amp; biometric systems</span></div>
-      </div>
-      <!-- When Infrastructure Solutions provides a review, add it here:
-      <div class="fc-quote">"Their quote about working with you."  — Name, Role, Infrastructure Solutions</div>
-      -->
-    </div>
-  </div>
+</main>
 
-  <div class="feature-client">
-    <div class="fc-head">
-      <span class="fc-name">Wesco (Anixter) · formerly Rahi Systems</span>
-      <span class="fc-tag">Client · data-centre projects</span>
-    </div>
-    <div class="fc-body">
-      <p><b>Wesco International</b> (NYSE: WCC) is a Fortune 500 global infrastructure and supply-chain solutions group; its <b>Anixter</b> business — which absorbed the global data-centre specialist <b>Rahi Systems</b> — delivers hyperscale and enterprise data-centre solutions worldwide.</p>
-      <p>MP Project Management provided <b>project management on various data-centre projects</b> for the team (formerly Rahi Systems), across sites in <b>George, Cape Town and Johannesburg</b> — coordinating multi-site infrastructure builds on the ground for an international integrator operating far from its base.</p>
-      <div class="fc-meta">
-        <div><span class="k">Client</span><span class="v">Wesco / Anixter (ex-Rahi Systems)</span></div>
-        <div><span class="k">Locations</span><span class="v">George · Cape Town · Johannesburg</span></div>
-        <div><span class="k">Our role</span><span class="v">Project management</span></div>
-        <div><span class="k">Sector</span><span class="v">Data-centre infrastructure</span></div>
-      </div>
-    </div>
-  </div>
-
-  <p class="clients-note">More client stories will be added here. Are you a past client of MP Project Management? We'd value a short review — reach us on WhatsApp or email below.</p>
-</div></section>
-
-<section class="cta"><div class="wrap">
-  <div class="cta-card">
-    <div>
-      <h2>Won something down here? Let's talk before your first site visit.</h2>
-      <p>Book a 20-minute discovery video call on WhatsApp — or contact us via email or mobile. Either way, we'll tell you what your distance is currently costing you.</p>
-      <div class="cta-contact"><a href="mailto:mpheifferprojects@gmail.com">mpheifferprojects@gmail.com</a> · <a href="tel:+27781740616">+27 78 174 0616</a></div>
-    </div>
-    <a class="btn btn-primary" href="https://wa.me/27781740616?text=Hi%20Merton%2C%20I%27d%20like%20to%20book%20a%2020-minute%20discovery%20video%20call%20about%20local%20delivery%20support%20on%20the%20Garden%20Route.%0AName%20%26%20role%3A%20%0ACompany%3A%20%0ATender%20ref%20(if%20awarded)%3A%20%0APreferred%20times%3A%20" target="_blank" rel="noopener">Book a call on WhatsApp</a>
-  </div>
-</div></section>
-
-<div class="wrap"><footer>
+<footer class="wrap">
   <span>MP Project Management (Pty) Ltd · Reg 2020/695710/07 · George · serving Mossel Bay to Plettenberg Bay · Garden Route &amp; Klein Karoo municipalities</span>
-  <span>Retainer figures excl. VAT · formal quote follows scoping. · <a href="/associates" style="color:var(--accent)">Join our associate panel →</a></span>
-</footer></div>
+  <span>Retainer figures excl. VAT · formal quote follows scoping · <a href="/associates">Join our associate panel →</a></span>
+</footer>
 
-<script>
-  // ── CONFIG ──
-  const CONTACT_EMAIL = 'mpheifferprojects@gmail.com';
-
-  const R = n => 'R ' + Math.round(n).toLocaleString('en-ZA').replace(/,/g,'\u00A0');
-  const el = id => document.getElementById(id);
-  let LAST = {};
-
-  function calc(){
-    const trips = +el('trips').value;
-    const flight = +el('flight').value || 0;
-    const nights = +el('nights').value || 0;
-    const nightRate = +el('nightRate').value || 0;
-    const pmDays = +el('pmDays').value || 0;
-    const pmRate = +el('pmRate').value || 0;
-    const officeOn = el('officeOn').checked;
-    const officeMonthly = +el('officeMonthly').value || 0;
-    const officeSetup = +el('officeSetup').value || 0;
-    const contractVal = +el('contractVal').value || 0;
-    const leakPct = +el('leakPct').value || 0;
-
-    el('officeFields').style.display = officeOn ? 'inline' : 'none';
-
-    const flightsTotal = flight * trips;
-    const accomTotal = nights * nightRate * trips;
-    const pmTotal = pmDays * pmRate * trips;
-    const officeTotal = officeOn ? officeMonthly + officeSetup/12 : 0;
-    const leakTotal = contractVal * leakPct / 100;
-    const total = flightsTotal + accomTotal + pmTotal + officeTotal + leakTotal;
-
-    el('tripsNote').textContent = '\u00d7' + trips;
-    el('flightAmt').textContent = R(flightsTotal);
-    el('accomAmt').textContent = R(accomTotal);
-    el('pmAmt').textContent = R(pmTotal);
-    el('officeAmt').textContent = R(officeTotal);
-    el('leakAmt').textContent = R(leakTotal);
-    el('totalAmt').textContent = R(total);
-    el('valDiy').textContent = R(total);
-
-    const LOCAL_FROM = 10000;
-    const max = Math.max(total, LOCAL_FROM) || 1;
-    el('barDiy').style.width = (total/max*100) + '%';
-    el('barLocal').style.width = (LOCAL_FROM/max*100) + '%';
-
-    const saving = total - LOCAL_FROM;
-    const v = el('verdict');
-    if (saving > 0) {
-      const pct = Math.round(saving/total*100);
-      v.innerHTML = 'On your own figures, remote delivery costs <b>' + R(total) + '</b> a month. Local support starts from <b>' + R(LOCAL_FROM) +
-        '</b> — that\u2019s <span class="save">' + R(saving) + ' (' + pct + '%) less every month</span>, before counting a single avoided penalty or programme slip. We\u2019ll scope the right level of support for your contract on a short call.';
-    } else {
-      v.innerHTML = 'On these figures your distance cost is <b>' + R(total) + '</b> — lean already. Local support from <b>' + R(LOCAL_FROM) +
-        '</b>/month is then about risk cover: municipal sign-offs, subcontractor quality and a senior local presence your programme can lean on when something breaks.';
-    }
-    LAST = {trips, flight, nights, nightRate, pmDays, pmRate, officeOn, officeTotal,
-            contractVal, leakPct, flightsTotal, accomTotal, pmTotal, leakTotal, total,
-            localFrom: LOCAL_FROM, saving};
-  }
-
-  document.querySelectorAll('#worksheet input, #worksheet select').forEach(i => i.addEventListener('input', calc));
-  calc();
-
-  el('emailNumbers').addEventListener('click', function(e){
-    e.preventDefault();
-    const L = LAST;
-    const lines = [
-      'Distance cost worksheet',
-      '------------------------------------------',
-      'Site visits per month: ' + L.trips,
-      'Flights & car hire: ' + R(L.flightsTotal) + '  (' + R(L.flight) + ' per visit)',
-      'Accommodation & subsistence: ' + R(L.accomTotal) + '  (' + L.nights + ' nights x ' + R(L.nightRate) + ')',
-      "PM's lost delivery days: " + R(L.pmTotal) + '  (' + L.pmDays + ' days x ' + R(L.pmRate) + ' per visit)',
-      'Local office overhead: ' + (L.officeOn ? R(L.officeTotal) : 'not included'),
-      'Subcontractor & coordination leakage: ' + R(L.leakTotal) + '  (' + L.leakPct + '% of ' + R(L.contractVal) + '/mo)',
-      '------------------------------------------',
-      'TOTAL monthly cost of distance: ' + R(L.total),
-      'Local support starts from: ' + R(L.localFrom) + '/mo (scoped to the contract)',
-      (L.saving > 0 ? 'Indicated monthly saving vs. remote: ' + R(L.saving) : 'Positioned as risk cover on these figures'),
-      '',
-      'Please firm up this comparison for our contract.',
-      'Name & role:',
-      'Company:',
-      'Tender ref:',
-      'Phone:'
-    ];
-    location.href = 'mailto:' + CONTACT_EMAIL +
-      '?subject=' + encodeURIComponent('My distance cost worksheet') +
-      '&body=' + encodeURIComponent(lines.join('\n'));
-  });
-</script>
+<a class="wa-float" href="https://wa.me/27781740616" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
 </body>
 </html>
