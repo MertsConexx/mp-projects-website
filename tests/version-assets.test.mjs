@@ -6,12 +6,12 @@ import { versionHtml, versionJs } from '../scripts/version-assets.mjs';
 
 test('HTML asset links get the version; outside links and anchors do not', () => {
   const html = '<link rel="stylesheet" href="/assets/css/site.css"><script type="module" src="/assets/js/main.js"></script>'
-    + '<img src="/assets/img/logo.png"><a href="/associates">x</a><a href="https://wa.me/1">w</a><a href="#cost">c</a>';
+    + '<img src="/assets/img/logo.png"><a href="/health">x</a><a href="https://wa.me/1">w</a><a href="#cost">c</a>';
   const out = versionHtml(html, 'abc123');
   assert.match(out, /href="\/assets\/css\/site\.css\?v=abc123"/);
   assert.match(out, /src="\/assets\/js\/main\.js\?v=abc123"/);
   assert.match(out, /src="\/assets\/img\/logo\.png\?v=abc123"/);
-  assert.match(out, /href="\/associates"/);
+  assert.match(out, /href="\/health"/);
   assert.match(out, /href="https:\/\/wa\.me\/1"/);
   assert.match(out, /href="#cost"/);
 });

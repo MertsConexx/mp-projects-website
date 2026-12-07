@@ -17,8 +17,6 @@ repo, no tests and no way to preview a change before it went live.
   Cape Town and other non-local firms that have won (or are bidding for) a
   Garden Route municipal or provincial tender. Often reading on a phone,
   between meetings.
-- **Secondary:** professionals (PMs, engineers, QSs, admin) who might join
-  the associate panel.
 - **Also:** municipal officials and past clients checking that MP is a real,
   registered, local firm.
 
@@ -49,7 +47,8 @@ repo, no tests and no way to preview a change before it went live.
 5. Better mobile layout, a sticky section menu, gentle scroll animations
    (off when the visitor has asked for reduced motion).
 6. Everything the current site says stays: client stories, company facts,
-   contact details, the associate panel page.
+   contact details. (The associate panel page was removed on 7 Dec 2026 at
+   the owner's request.)
 
 ## What the MVP does not do
 
@@ -75,7 +74,6 @@ repo, no tests and no way to preview a change before it went live.
 | MVP | Review copy and drive times; merge the redesign PR | Merton |
 | Phase 1 | `www.mp-projects.co.za` redirect to the bare domain | Merton |
 | Phase 1 | Privacy-friendly visit counts (Cloudflare Web Analytics, no cookies) | Merton |
-| Phase 1 | Associate panel page in the new design | Claude |
 | Phase 1 | Business email on the domain (e.g. merton@mp-projects.co.za) | Merton |
 | Phase 2 | Client testimonials as they arrive (TMT, Infrastructure Solutions) | Merton |
 | Phase 2 | Downloadable one-page PDF of the worksheet result | Claude |

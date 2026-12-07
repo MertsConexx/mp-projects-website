@@ -87,6 +87,13 @@ test('no secrets in the repo', async () => {
   }
 });
 
+test('the associate panel page is gone and nothing links to it', async () => {
+  assert.equal(await exists(join(site, 'associates.html')), false);
+  for (const f of [...(await htmlFiles()), join(site, 'sitemap.xml')]) {
+    assert.doesNotMatch(await readFile(f, 'utf8'), /associates?\b/i, rel(f));
+  }
+});
+
 test('unknown pages get a real 404 page, and robots keep /health out of search', async () => {
   assert.ok(await exists(join(site, '404.html')), '404.html');
   const robots = await readFile(join(site, 'robots.txt'), 'utf8');
