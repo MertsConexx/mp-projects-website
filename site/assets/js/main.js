@@ -1,7 +1,7 @@
 // Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
 import {
   DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  fromShareHash, pct, rand, toShareHash,
+  fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from './calc.js';
 
 const CONTACT_EMAIL = 'mpheifferprojects@gmail.com';
@@ -98,11 +98,12 @@ function initReveal() {
 /* ---------- hero live estimate ---------- */
 function initHero() {
   const r = compute(DEFAULTS);
+  $('#heroHours').textContent = hrs(r.travelHours.monthly);
   setTimeout(() => countTo($('#heroNum'), r.monthly, rand, 1400), reduced ? 0 : 700);
 }
 
 /* ---------- calculator ---------- */
-const FIELDS = ['flight', 'nights', 'nightRate', 'officeMonthly', 'officeSetup', 'months', 'budget'];
+const FIELDS = ['flight', 'km', 'perKm', 'nights', 'nightRate', 'officeMonthly', 'officeSetup', 'months', 'budget'];
 let state = { ...DEFAULTS };
 
 function chip(label, checked, onPick) {
@@ -127,10 +128,12 @@ function renderChips() {
     chip(t.name, state.town === k, () => setPlace(state.office, k))));
   const o = OFFICES[state.office];
   const t = TOWNS[state.town];
-  $('#officeHow').textContent = o ? `${o.how} · about ${rand(o.flight)} per visit` : '';
-  $('#townHow').textContent = t
-    ? (t.km ? `${t.muni} · ${t.km} km from George airport` : `${t.muni} · next to the airport`)
-    : '';
+  const leg = roadLeg(state.office, state.town);
+  const time = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+  $('#officeHow').textContent = !o ? ''
+    : o.road ? `${o.how} · ${leg.km} km each way to ${t ? t.name : 'site'}`
+    : `${o.how} · about ${rand(o.flight)} per visit, about ${o.door} h door to door`;
+  $('#townHow').textContent = t ? `${t.muni} · ${leg.km} km, about ${time(leg.min)} from ${leg.from}` : '';
   $$('#tripSeg button').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.trips) === state.trips)));
   if (focused) focused.querySelector('[aria-checked=true]')?.focus();
 }
@@ -165,6 +168,9 @@ function update({ quiet = false } = {}) {
   }
   const m = r.inputs.months;
   $('#monthsOut').textContent = m;
+  $('#timeNote').innerHTML = r.travelHours.monthly > 0
+    ? `Plus about <b>${hrs(r.travelHours.monthly)}</b> a month of your representative's time spent travelling (${hrs(r.travelHours.perVisit)} per visit): time not spent managing your project.`
+    : '';
   const v = $('#verdict');
   const span = m === 1 ? 'a month' : `${m} months`;
   v.innerHTML = r.monthly > 0

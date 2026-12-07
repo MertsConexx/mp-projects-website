@@ -1,38 +1,57 @@
 // Distance cost calculator: pure functions and reference data, no DOM.
 // Tested in tests/calc.test.mjs. All figures are estimates a visitor can change.
 
+/** SARS prescribed rate per kilometre, 2026/27 tax year (from 1 March 2026). */
+export const SARS_PER_KM = 4.95;
+
 /**
- * Head office presets. flight = return flight (or road cost) plus car hire, per visit.
+ * Head office presets. flight = return flight plus car hire at George airport, per visit.
+ * road = the trip is driven the whole way, so there is no flight and the distance is
+ * counted from the head office (see TOWNS[].pe) instead of from George airport.
+ * door = estimated hours one way, door to door, from the office to George airport:
+ * getting to the airport, check-in, the flight(s) and collecting the hire car.
  */
 export const OFFICES = {
-  jhb: { name: 'Johannesburg', flight: 5500, nights: 2, how: 'Direct flight to George' },
-  pta: { name: 'Pretoria', flight: 5800, nights: 2, how: 'Direct flight from OR Tambo' },
-  cpt: { name: 'Cape Town', flight: 3800, nights: 2, how: 'Direct flight, or 5 hours by road' },
-  dbn: { name: 'Durban', flight: 7000, nights: 2, how: 'Flight via Johannesburg' },
-  gqb: { name: 'Gqeberha', flight: 3200, nights: 1, how: 'About 4 hours by road' },
-  blm: { name: 'Bloemfontein', flight: 7000, nights: 2, how: 'Flight via Johannesburg' },
+  jhb: { name: 'Johannesburg', flight: 5500, nights: 2, door: 4, how: 'Direct flight to George' },
+  pta: { name: 'Pretoria', flight: 5800, nights: 2, door: 4.5, how: 'Direct flight from OR Tambo' },
+  cpt: { name: 'Cape Town', flight: 3800, nights: 2, door: 3.5, how: 'Direct flight to George' },
+  dbn: { name: 'Durban', flight: 7000, nights: 2, door: 6.5, how: 'Flight via Johannesburg' },
+  gqb: { name: 'Gqeberha', flight: 0, nights: 1, door: 0, road: true, how: 'By road' },
+  blm: { name: 'Bloemfontein', flight: 7000, nights: 2, door: 6.5, how: 'Flight via Johannesburg' },
 };
 
 /**
- * Garden Route and Klein Karoo towns. km and min are approximate road distance
- * and drive time from George. x/y place the town on the corridor map (SVG units).
+ * Garden Route and Klein Karoo towns. km/min = road distance and drive time one way
+ * from George airport; pe = the same from Gqeberha airport. Source: OSRM routing on
+ * OpenStreetMap, 7 Dec 2026. x/y place the town on the corridor map (SVG units).
  */
 export const TOWNS = {
-  george: { name: 'George', muni: 'George Municipality', km: 0, min: 0, x: 466, y: 286 },
-  wilderness: { name: 'Wilderness', muni: 'George Municipality', km: 15, min: 15, x: 508, y: 297 },
-  mosselbay: { name: 'Mossel Bay', muni: 'Mossel Bay Municipality', km: 50, min: 40, x: 354, y: 358 },
-  knysna: { name: 'Knysna', muni: 'Knysna Municipality', km: 60, min: 50, x: 673, y: 318 },
-  plett: { name: 'Plettenberg Bay', muni: 'Bitou Municipality', km: 95, min: 80, x: 785, y: 322 },
-  oudtshoorn: { name: 'Oudtshoorn', muni: 'Oudtshoorn Municipality', km: 60, min: 55, x: 385, y: 128 },
-  riversdale: { name: 'Riversdale', muni: 'Hessequa Municipality', km: 140, min: 90, x: 116, y: 324 },
-  ladismith: { name: 'Ladismith', muni: 'Kannaland Municipality', km: 170, min: 120, x: 120, y: 78 },
+  george: { name: 'George', muni: 'George Municipality', km: 11, min: 15, pe: { km: 327, min: 255 }, x: 466, y: 286 },
+  wilderness: { name: 'Wilderness', muni: 'George Municipality', km: 24, min: 25, pe: { km: 313, min: 237 }, x: 508, y: 297 },
+  mosselbay: { name: 'Mossel Bay', muni: 'Mossel Bay Municipality', km: 44, min: 35, pe: { km: 374, min: 283 }, x: 354, y: 358 },
+  knysna: { name: 'Knysna', muni: 'Knysna Municipality', km: 71, min: 67, pe: { km: 267, min: 195 }, x: 673, y: 318 },
+  plett: { name: 'Plettenberg Bay', muni: 'Bitou Municipality', km: 104, min: 98, pe: { km: 235, min: 166 }, x: 785, y: 322 },
+  oudtshoorn: { name: 'Oudtshoorn', muni: 'Oudtshoorn Municipality', km: 63, min: 57, pe: { km: 366, min: 273 }, x: 385, y: 128 },
+  riversdale: { name: 'Riversdale', muni: 'Hessequa Municipality', km: 126, min: 86, pe: { km: 456, min: 334 }, x: 116, y: 324 },
+  ladismith: { name: 'Ladismith', muni: 'Kannaland Municipality', km: 161, min: 129, pe: { km: 464, min: 345 }, x: 120, y: 78 },
 };
+
+/** One-way road distance and time for this head office and site: from George airport, or from home for a road trip. */
+export function roadLeg(officeKey, townKey) {
+  const t = TOWNS[townKey];
+  if (!t) return { km: 0, min: 0, from: 'George airport' };
+  const o = OFFICES[officeKey];
+  if (o?.road) return { km: t.pe.km, min: t.pe.min, from: o.name };
+  return { km: t.km, min: t.min, from: 'George airport' };
+}
 
 export const DEFAULTS = {
   office: 'jhb',
   town: 'george',
   trips: 2,
   flight: 5500,
+  km: 11, // one way, George airport to the site (George)
+  perKm: SARS_PER_KM,
   nights: 2,
   nightRate: 1400,
   officeOn: false,
@@ -50,6 +69,7 @@ export function applyPreset(inputs, officeKey, townKey) {
     next.flight = o.flight;
     next.nights = o.nights;
   }
+  next.km = roadLeg(officeKey, townKey).km;
   return next;
 }
 
@@ -68,6 +88,8 @@ export function compute(raw) {
   const i = {
     trips: num(raw.trips, 0, 31),
     flight: num(raw.flight),
+    km: num(raw.km, 0, 2000),
+    perKm: num(raw.perKm, 0, 50),
     nights: num(raw.nights, 0, 31),
     nightRate: num(raw.nightRate),
     officeOn: Boolean(raw.officeOn),
@@ -78,19 +100,35 @@ export function compute(raw) {
   };
   const lines = {
     travel: i.flight * i.trips,
+    drive: 2 * i.km * i.perKm * i.trips, // there and back, once per visit
     stay: i.nights * i.nightRate * i.trips,
     office: i.officeOn ? i.officeMonthly + i.officeSetup / 12 : 0,
   };
   const monthly = Object.values(lines).reduce((a, b) => a + b, 0);
+
+  // The representative's time spent travelling: shown in hours, not priced.
+  const o = OFFICES[raw.office];
+  const leg = roadLeg(raw.office, raw.town);
+  const minPerKm = leg.km ? leg.min / leg.km : 60 / 70; // the route's own speed, or ~70 km/h
+  const oneWay = (o ? o.door : 0) + (i.km * minPerKm) / 60;
+  const perVisit = Math.round(2 * oneWay * 2) / 2; // there and back, to the nearest half hour
+  const travelHours = { perVisit, monthly: perVisit * i.trips };
   const overContract = monthly * i.months;
   return {
     inputs: i,
     lines,
     monthly,
+    travelHours,
     overContract,
     // Share of the project budget spent on getting someone senior to site, in %.
     budgetPct: i.budget > 0 ? Math.round((overContract / i.budget) * 1000) / 10 : null,
   };
+}
+
+/** Hours in words: "1 hour", "7,5 hours". */
+export function hrs(n) {
+  const v = Number.isInteger(n) ? String(n) : String(n.toFixed(1)).replace('.', ',');
+  return `${v} hour${n === 1 ? '' : 's'}`;
 }
 
 /** A percentage with one decimal and a comma, as written in South Africa: 2,7%. */
@@ -107,7 +145,7 @@ export function rand(n) {
 
 // Share links carry calculator numbers only: never names, emails or phone numbers.
 const SHARE_KEYS = {
-  o: 'office', s: 'town', v: 'trips', f: 'flight', n: 'nights', r: 'nightRate',
+  o: 'office', s: 'town', v: 'trips', f: 'flight', k: 'km', pk: 'perKm', n: 'nights', r: 'nightRate',
   oo: 'officeOn', om: 'officeMonthly', os: 'officeSetup', m: 'months', b: 'budget',
 };
 
@@ -151,10 +189,12 @@ export function emailBody(inputs) {
     `Head office: ${o ? o.name : 'other'} · Site: ${t ? t.name : 'other'}`,
     `Site visits per month: ${i.trips}`,
     `Travel (flights, car hire): ${rand(L.travel)}  (${rand(i.flight)} per visit)`,
+    `Driving to site: ${rand(L.drive)}  (${i.km} km each way x R${String(i.perKm.toFixed(2)).replace('.', ',')}/km)`,
     `Accommodation & subsistence: ${rand(L.stay)}  (${i.nights} nights x ${rand(i.nightRate)})`,
     `Local office overhead: ${i.officeOn ? rand(L.office) : 'not included'}`,
     '------------------------------------------',
     `TOTAL monthly cost of distance: ${rand(r.monthly)}`,
+    `Plus about ${hrs(r.travelHours.monthly)} a month of your representative's time spent travelling (${hrs(r.travelHours.perVisit)} per visit).`,
     `Over ${i.months} months: ${rand(r.overContract)}`,
     ...(r.budgetPct !== null
       ? [`Project budget: ${rand(i.budget)}. Distance cost is ${pct(r.budgetPct)} of it.`]
