@@ -1,18 +1,62 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  fromShareHash, pct, rand, toShareHash,
+  DEFAULTS, OFFICES, SARS_PER_KM, TOWNS, applyPreset, compute, emailBody,
+  fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from '../site/assets/js/calc.js';
 
-test('defaults: Johannesburg to George twice a month costs R16 600 in travel and stays', () => {
+test('defaults: Johannesburg to George twice a month', () => {
   const r = compute(DEFAULTS);
   assert.equal(r.lines.travel, 11000);
+  assert.equal(r.lines.drive, 2 * 11 * 4.95 * 2); // 11 km each way, twice a month
   assert.equal(r.lines.stay, 5600);
   assert.equal(r.lines.office, 0);
-  assert.deepEqual(Object.keys(r.lines), ['travel', 'stay', 'office']);
-  assert.equal(r.monthly, 16600);
-  assert.equal(r.overContract, 16600 * 12);
+  assert.deepEqual(Object.keys(r.lines), ['travel', 'drive', 'stay', 'office']);
+  assert.equal(rand(r.monthly), rand(16818));
+});
+
+test('the site town sets the driving distance from George airport', () => {
+  assert.equal(SARS_PER_KM, 4.95);
+  for (const [key, t] of Object.entries(TOWNS)) {
+    const i = applyPreset(DEFAULTS, 'jhb', key);
+    assert.equal(i.km, t.km, key);
+    assert.equal(compute(i).lines.drive, 2 * t.km * SARS_PER_KM * DEFAULTS.trips, key);
+  }
+  const near = compute(applyPreset(DEFAULTS, 'jhb', 'george')).monthly;
+  const far = compute(applyPreset(DEFAULTS, 'jhb', 'ladismith')).monthly;
+  assert.ok(far > near + 2500, 'Ladismith costs more than George');
+});
+
+test('a road trip from Gqeberha has no flight and counts the whole drive', () => {
+  const i = applyPreset(DEFAULTS, 'gqb', 'plett');
+  assert.equal(i.flight, 0);
+  assert.equal(i.km, TOWNS.plett.pe.km);
+  assert.deepEqual(roadLeg('gqb', 'plett'), { km: 235, min: 166, from: 'Gqeberha' });
+  assert.equal(roadLeg('jhb', 'plett').from, 'George airport');
+  // Plett is closer to Gqeberha than George is
+  assert.ok(compute(i).monthly < compute(applyPreset(DEFAULTS, 'gqb', 'george')).monthly);
+});
+
+test('travel time: hours on the road and in airports, not priced', () => {
+  // Johannesburg to George: 4 h door to door + 15 min drive, each way = 8,5 h per visit
+  const r = compute(DEFAULTS);
+  assert.equal(r.travelHours.perVisit, 8.5);
+  assert.equal(r.travelHours.monthly, 17);
+  assert.equal(hrs(r.travelHours.perVisit), '8,5 hours');
+  assert.equal(hrs(1), '1 hour');
+  // A far town takes longer; a Gqeberha road trip is all driving
+  assert.ok(compute(applyPreset(DEFAULTS, 'jhb', 'ladismith')).travelHours.perVisit > 12);
+  const pe = compute(applyPreset(DEFAULTS, 'gqb', 'plett'));
+  assert.equal(pe.travelHours.perVisit, 5.5); // 2 x 166 min
+  assert.ok(!('time' in r.lines), 'time is not added to the rand total');
+});
+
+test('road distances are plausible: each town further from George airport takes longer', () => {
+  const towns = Object.values(TOWNS).sort((a, b) => a.km - b.km);
+  for (const t of towns) {
+    assert.ok(t.km > 0 && t.km < 250 && t.pe.km > 200 && t.pe.km < 500, t.name);
+    assert.ok(t.min >= t.km * 0.5 && t.min <= t.km * 1.6, `${t.name}: ${t.min} min for ${t.km} km`);
+  }
 });
 
 test('no price, PM day rate or leakage figure is offered any more', async () => {
@@ -37,8 +81,8 @@ test('bad or empty inputs never produce NaN or negative costs', () => {
 
 test('project budget: distance cost over the contract as a share of it', () => {
   const r = compute({ ...DEFAULTS, budget: 7500000 });
-  assert.equal(r.overContract, 199200);
-  assert.equal(r.budgetPct, 2.7); // 199 200 / 7 500 000 = 2.656%
+  assert.equal(Math.round(r.overContract), 201814);
+  assert.equal(r.budgetPct, 2.7); // 201 814 / 7 500 000 = 2.69%
   assert.equal(pct(r.budgetPct), '2,7%');
   assert.equal(compute(DEFAULTS).budgetPct, null);
   assert.equal(compute({ ...DEFAULTS, budget: -5 }).budgetPct, null);
@@ -105,7 +149,8 @@ test('rand formats whole rands with non-breaking spaces', () => {
 
 test('email summary has the totals and blank lines for the visitor to fill in', () => {
   const body = emailBody(DEFAULTS);
-  assert.match(body, /TOTAL monthly cost of distance: R 16 600/);
+  assert.match(body, /TOTAL monthly cost of distance: R 16 818/);
+  assert.match(body, /Driving to site: .*11 km each way x R4,95\/km/);
   assert.match(body, /risk of having no one local/);
   assert.match(body, /Head office: Johannesburg/);
   assert.match(body, /Name & role:$/m);

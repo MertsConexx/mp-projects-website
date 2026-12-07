@@ -68,8 +68,8 @@
     <aside class="hero-card reveal" aria-label="Example cost of distance">
       <div class="hc-head"><span class="dot"></span>Live estimate</div>
       <p class="hc-q">A Johannesburg PM visiting a George site <b>twice a month</b> spends about</p>
-      <div class="hc-num"><span id="heroNum">R 16 600</span><small>/ month</small></div>
-      <p class="hc-foot">That is travel and nights away only. <b>Having no one on the ground between visits</b> is the bigger risk, and it costs more. <a href="#cost">Run your own numbers →</a></p>
+      <div class="hc-num"><span id="heroNum">R 16 818</span><small>/ month</small></div>
+      <p class="hc-foot">Plus about <b id="heroHours">17 hours</b> a month of your representative's time spent travelling, not managing your project. <b>Having no one on the ground between visits</b> is the bigger risk, and it costs more. <a href="#cost">Run your own numbers →</a></p>
     </aside>
   </div>
 </section>
@@ -125,12 +125,18 @@
           <div class="sheet-body">
             <div class="row">
               <span class="no">1.1</span>
-              <label class="desc" for="flight"><b>Travel per visit</b><span>Return flight + car hire, or road costs</span></label>
+              <label class="desc" for="flight"><b>Flights per visit</b><span>Return flight + car hire at George airport (none for a road trip)</span></label>
               <div class="ctrl">R <input type="number" id="flight" min="0" step="100" inputmode="numeric"></div>
               <div class="amt" data-line="travel">–</div>
             </div>
             <div class="row">
               <span class="no">1.2</span>
+              <label class="desc" for="km"><b>Driving to site</b><span id="driveWhy">Km each way from the airport, at the SARS rate</span></label>
+              <div class="ctrl"><input type="number" id="km" min="0" step="1" class="sm" aria-label="Kilometres each way" inputmode="numeric"> <span class="mini">km ×</span> R <input type="number" id="perKm" min="0" step="0.05" class="sm" aria-label="Rand per kilometre"><span class="mini">/km</span></div>
+              <div class="amt" data-line="drive">–</div>
+            </div>
+            <div class="row">
+              <span class="no">1.3</span>
               <label class="desc" for="nights"><b>Accommodation &amp; subsistence</b><span>Nights per visit × rate per night</span></label>
               <div class="ctrl"><input type="number" id="nights" min="0" step="1" class="sm" aria-label="Nights per visit"> <span class="mini">nights ×</span> R <input type="number" id="nightRate" min="0" step="100" aria-label="Rate per night" inputmode="numeric"></div>
               <div class="amt" data-line="stay">–</div>
@@ -151,12 +157,13 @@
 
       <div class="calc-result" aria-live="polite">
         <div class="res-label">Your monthly cost of distance</div>
-        <div class="res-total" id="total">R 16 600</div>
+        <div class="res-total" id="total">R 16 818</div>
         <div class="stack" id="stack" aria-hidden="true">
-          <span data-k="travel"></span><span data-k="stay"></span><span data-k="office"></span>
+          <span data-k="travel"></span><span data-k="drive"></span><span data-k="stay"></span><span data-k="office"></span>
         </div>
         <ul class="legend" id="legend">
-          <li data-k="travel"><i></i>Travel<b>–</b></li>
+          <li data-k="travel"><i></i>Flights<b>–</b></li>
+          <li data-k="drive"><i></i>Driving<b>–</b></li>
           <li data-k="stay"><i></i>Accommodation<b>–</b></li>
           <li data-k="office"><i></i>Local office<b>–</b></li>
         </ul>
@@ -165,6 +172,8 @@
           <label for="months">Over a contract of <output id="monthsOut">12</output> months</label>
           <input type="range" id="months" min="1" max="36" step="1">
         </div>
+
+        <p class="time-note" id="timeNote"></p>
 
         <p class="verdict" id="verdict"></p>
 
@@ -183,6 +192,7 @@
             <li>Subcontractors drifting between visits, with nobody checking quality</li>
             <li>Defects and rework found weeks too late</li>
             <li>Programme slips, penalties and a strained client relationship</li>
+            <li>Your representative's hours in airports and on the road, not on your project</li>
           </ul>
         </div>
 
@@ -191,7 +201,7 @@
           <a class="btn btn-wa" id="waNumbers" href="#" target="_blank" rel="noopener">Discuss on WhatsApp</a>
           <button type="button" class="btn btn-ghost-dark" id="shareBtn">Copy share link</button>
         </div>
-        <p class="mini fine">Travel, accommodation and an optional local office only. Support is priced to your contract after a short scoping conversation. The share link holds only these numbers.</p>
+        <p class="mini fine">Flights, driving at the SARS rate (R4,95/km for 2026/27), accommodation and an optional local office. Road distances and drive times from OpenStreetMap; flight and door-to-door times are estimates. Support is priced to your contract after a short scoping conversation. The share link holds only these numbers.</p>
       </div>
     </div>
   </div>
