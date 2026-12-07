@@ -39,6 +39,7 @@ export const DEFAULTS = {
   officeMonthly: 18000,
   officeSetup: 60000,
   months: 12,
+  budget: 0, // total project budget, entered by the visitor; 0 = not given
 };
 
 /** Inputs after picking a head office and a site town; keeps the visitor's other figures. */
@@ -73,6 +74,7 @@ export function compute(raw) {
     officeMonthly: num(raw.officeMonthly),
     officeSetup: num(raw.officeSetup),
     months: Math.round(num(raw.months, 1, 60)) || 1,
+    budget: num(raw.budget),
   };
   const lines = {
     travel: i.flight * i.trips,
@@ -80,7 +82,20 @@ export function compute(raw) {
     office: i.officeOn ? i.officeMonthly + i.officeSetup / 12 : 0,
   };
   const monthly = Object.values(lines).reduce((a, b) => a + b, 0);
-  return { inputs: i, lines, monthly, overContract: monthly * i.months };
+  const overContract = monthly * i.months;
+  return {
+    inputs: i,
+    lines,
+    monthly,
+    overContract,
+    // Share of the project budget spent on getting someone senior to site, in %.
+    budgetPct: i.budget > 0 ? Math.round((overContract / i.budget) * 1000) / 10 : null,
+  };
+}
+
+/** A percentage with one decimal and a comma, as written in South Africa: 2,7%. */
+export function pct(n) {
+  return `${String(n.toFixed(1)).replace('.', ',')}%`;
 }
 
 /** South African rand, whole rands, non-breaking space as thousands separator. */
@@ -93,7 +108,7 @@ export function rand(n) {
 // Share links carry calculator numbers only: never names, emails or phone numbers.
 const SHARE_KEYS = {
   o: 'office', s: 'town', v: 'trips', f: 'flight', n: 'nights', r: 'nightRate',
-  oo: 'officeOn', om: 'officeMonthly', os: 'officeSetup', m: 'months',
+  oo: 'officeOn', om: 'officeMonthly', os: 'officeSetup', m: 'months', b: 'budget',
 };
 
 export function toShareHash(inputs) {
@@ -141,6 +156,9 @@ export function emailBody(inputs) {
     '------------------------------------------',
     `TOTAL monthly cost of distance: ${rand(r.monthly)}`,
     `Over ${i.months} months: ${rand(r.overContract)}`,
+    ...(r.budgetPct !== null
+      ? [`Project budget: ${rand(i.budget)}. Distance cost is ${pct(r.budgetPct)} of it.`]
+      : []),
     'Not counted: the risk of having no one local between visits (missed',
     'sign-offs, subcontractor drift, rework, delays and penalties).',
     '',
