@@ -216,6 +216,17 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--teal);height:24p
 .map-card .mini{color:#9AA8CF;margin-top:auto;padding-top:10px}
 
 /* support levels */
+.retainer{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 36px;align-items:center;margin-bottom:22px;padding:28px 30px;border-radius:22px;background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--brand-grad);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:var(--shadow)}
+.rt-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.retainer h3{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;margin:6px 0 4px}
+.rt-price{font-size:.95rem;color:var(--ink-soft);margin:0 0 10px}
+.rt-price b{font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:-.02em;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rt-main>p:not(.rt-price){color:var(--ink-soft);margin:0 0 16px;max-width:46ch}
+.local-option{margin-top:12px;padding:14px 16px;border-radius:10px;background:rgba(234,240,251,.06);border:1px solid rgba(234,240,251,.14)}
+.local-option .lo-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9AA8CF}
+.local-option p{margin:4px 0 0;font-size:.88rem;color:#C3CDE8}
+.local-option b{color:#fff}
+.local-option a{color:var(--teal);font-weight:600;text-decoration:none;white-space:nowrap}
 .levels{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
 .level-tabs{display:grid;grid-template-columns:repeat(3,1fr);position:relative;background:var(--paper);border-radius:14px;padding:4px}
 .level-tabs button{position:relative;z-index:1;background:none;border:0;padding:13px 10px;font-weight:600;font-size:.96rem;cursor:pointer;color:var(--ink-soft);transition:color .2s}
@@ -316,7 +327,7 @@ footer a{color:var(--accent)}
   .brand span{font-size:.92rem}
   .hero{padding:44px 0 56px}
   .sec{padding:60px 0}
-  .grid3,.clients,.level-pane,.stats{grid-template-columns:1fr}
+  .grid3,.clients,.level-pane,.stats,.retainer{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(3,1fr)}
   .stats b{font-size:1.6rem}
   .calc-inputs,.calc-result{padding:22px 18px}

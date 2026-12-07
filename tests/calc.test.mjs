@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULTS, OFFICES, SARS_PER_KM, TOWNS, applyPreset, compute, emailBody,
+  DEFAULTS, OFFICES, RETAINER_FROM, SARS_PER_KM, TOWNS, applyPreset, compute, emailBody,
   fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from '../site/assets/js/calc.js';
 
@@ -154,4 +154,11 @@ test('email summary has the totals and blank lines for the visitor to fill in', 
   assert.match(body, /risk of having no one local/);
   assert.match(body, /Head office: Johannesburg/);
   assert.match(body, /Name & role:$/m);
+});
+
+test('basic retainer: one published price, from R20 000 a month excl. VAT', () => {
+  assert.equal(RETAINER_FROM, 20000);
+  const body = emailBody(DEFAULTS);
+  assert.match(body, /basic monthly retainer from R.20.000\/month excl\. VAT/);
+  assert.doesNotMatch(body, /10.000/);
 });

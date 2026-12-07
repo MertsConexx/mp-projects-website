@@ -1,6 +1,6 @@
 // Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
 import {
-  DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
+  DEFAULTS, OFFICES, RETAINER_FROM, TOWNS, applyPreset, compute, emailBody,
   fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from './calc.js';
 
@@ -96,6 +96,11 @@ function initReveal() {
 }
 
 /* ---------- hero live estimate ---------- */
+// The retainer price on the page always comes from calc.js.
+function initRetainer() {
+  $$('.retainer-from').forEach(el => { el.textContent = rand(RETAINER_FROM); });
+}
+
 function initHero() {
   const r = compute(DEFAULTS);
   $('#heroHours').textContent = hrs(r.travelHours.monthly);
@@ -329,6 +334,7 @@ function initYears() {
 
 initChrome();
 initReveal();
+initRetainer();
 initHero();
 initCalc();
 initMap();

@@ -16,8 +16,10 @@ build → check → pull request → merge to `main` → automatic deploy → li
   is already public on the site (company facts, published client stories)
   belongs here.
 - **No deploying by hand.** GitHub Actions deploys on merge to `main`.
-- **No prices and no new client claims** without the owner's say-so. Since
-  7 Dec 2026 the site shows no prices: support is quoted after scoping. The
+- **One published price, no new client claims** without the owner's say-so.
+  The only price is the basic monthly retainer, from R20 000 / month excl. VAT
+  (owner, 7 Dec 2026), kept in `RETAINER_FROM` in calc.js. Anything beyond it is
+  quoted after scoping. The
   calculator counts travel, accommodation and an optional office only; the risk
   of having no one local is described in words, not priced (owner's decision).
 - **No tracking, cookies or data-storing forms.** Contact is WhatsApp, email
