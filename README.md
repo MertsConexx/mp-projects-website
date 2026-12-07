@@ -14,8 +14,8 @@ npm start        # http://localhost:8788  (or ./launch.sh, or .\launch.ps1)
 npm test         # the same checks GitHub runs on every pull request
 ```
 
-The local server follows Cloudflare Pages' URL rules: `/associates` serves
-`associates.html`, `/health` serves `health.html`, unknown paths get `404.html`.
+The local server follows Cloudflare Pages' URL rules: `/health` serves
+`health.html`, unknown paths get `404.html`.
 
 ## How a change goes live
 
@@ -34,7 +34,7 @@ Idea → card → branch → build → check → pull request → merge → live
 
 | What | Where |
 |---|---|
-| Pages | `site/index.html`, `site/associates.html` |
+| Pages | `site/index.html` (plus `404.html` and `health.html`) |
 | Styles and scripts | `site/assets/` |
 | Health check | `site/health.html`, served at `/health` |
 | Tests | `tests/` (Node's built-in test runner) |
