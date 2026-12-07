@@ -44,7 +44,7 @@ repo, no tests and no way to preview a change before it went live.
 2. **Interactive corridor map:** Mossel Bay to Plettenberg Bay plus the Klein
    Karoo, with approximate drive time from George for each town.
 3. **Support levels you can click through:** Lighter, Active, Embedded, with
-   what each includes. Only the published "from R10 000 / month" price.
+   what each includes. No prices: support is quoted after scoping.
 4. **How an engagement runs:** four steps from award to close-out.
 5. Better mobile layout, a sticky section menu, gentle scroll animations
    (off when the visitor has asked for reduced motion).
@@ -55,7 +55,9 @@ repo, no tests and no way to preview a change before it went live.
 
 - No forms that store data, no database, no login, no cookies, no tracking.
   Contact stays on WhatsApp, email and phone.
-- No new prices beyond "from R10 000 / month".
+- No prices on the site (the owner removed "from R10 000 / month" on 7 Dec 2026).
+- The calculator prices only travel, accommodation and an optional local office.
+  The risk of having no one local is stated in words, not as a number.
 - No new client claims or testimonials. Client stories are the ones already
   published.
 - No blog or CMS.

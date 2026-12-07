@@ -16,8 +16,10 @@ build → check → pull request → merge to `main` → automatic deploy → li
   is already public on the site (company facts, published client stories)
   belongs here.
 - **No deploying by hand.** GitHub Actions deploys on merge to `main`.
-- **No new prices or client claims** without the owner's say-so. The only
-  published price is "from R10 000 / month", excl. VAT.
+- **No prices and no new client claims** without the owner's say-so. Since
+  7 Dec 2026 the site shows no prices: support is quoted after scoping. The
+  calculator counts travel, accommodation and an optional office only; the risk
+  of having no one local is described in words, not priced (owner's decision).
 - **No tracking, cookies or data-storing forms.** Contact is WhatsApp, email
   and phone. A share link may carry calculator numbers only, never names,
   emails or phone numbers.

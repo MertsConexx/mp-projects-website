@@ -68,10 +68,9 @@
     </div>
     <aside class="hero-card reveal" aria-label="Example cost of distance">
       <div class="hc-head"><span class="dot"></span>Live estimate</div>
-      <p class="hc-q">A Johannesburg PM visiting a George site <b>twice a month</b> costs your contract about</p>
-      <div class="hc-num"><span id="heroNum">R 72 600</span><small>/ month</small></div>
-      <div class="hc-bar"><span id="heroBar"></span></div>
-      <p class="hc-foot">Local support from <b>R 10 000 / month</b>. <a href="#cost">Run your own numbers →</a></p>
+      <p class="hc-q">A Johannesburg PM visiting a George site <b>twice a month</b> spends about</p>
+      <div class="hc-num"><span id="heroNum">R 16 600</span><small>/ month</small></div>
+      <p class="hc-foot">That is travel and nights away only. <b>Having no one on the ground between visits</b> is the bigger risk, and it costs more. <a href="#cost">Run your own numbers →</a></p>
     </aside>
   </div>
 </section>
@@ -130,12 +129,6 @@
               <div class="amt" data-line="stay">–</div>
             </div>
             <div class="row">
-              <span class="no">1.3</span>
-              <label class="desc" for="pmDays"><b>PM's lost delivery days</b><span>Travel + on-site days your PM isn't doing their real job</span></label>
-              <div class="ctrl"><input type="number" id="pmDays" min="0" step="0.5" class="sm" aria-label="Days per visit"> <span class="mini">days ×</span> R <input type="number" id="pmRate" min="0" step="250" aria-label="Cost per PM day" inputmode="numeric"><span class="mini">/day</span></div>
-              <div class="amt" data-line="pmTime">–</div>
-            </div>
-            <div class="row">
               <span class="no">2.0</span>
               <div class="desc"><b>Local office overhead</b><span>Only if you'd otherwise open a satellite office: rental, connectivity, admin — set-up spread over 12 months</span></div>
               <div class="ctrl">
@@ -144,12 +137,6 @@
               </div>
               <div class="amt" data-line="office">–</div>
             </div>
-            <div class="row">
-              <span class="no">3.0</span>
-              <label class="desc" for="contractVal"><b>Subcontractor &amp; coordination leakage</b><span>Rework, idle time, missed sign-offs — as a % of monthly contract value</span></label>
-              <div class="ctrl">R <input type="number" id="contractVal" min="0" step="50000" class="lg" inputmode="numeric"> <span class="mini">/mo ×</span> <input type="number" id="leakPct" min="0" max="15" step="0.5" class="sm" aria-label="Leakage percent"><span class="mini">%</span></div>
-              <div class="amt" data-line="leakage">–</div>
-            </div>
             <button type="button" class="reset" id="resetBtn">Reset to the estimates</button>
           </div>
         </details>
@@ -157,16 +144,14 @@
 
       <div class="calc-result" aria-live="polite">
         <div class="res-label">Your monthly cost of distance</div>
-        <div class="res-total" id="total">R 72 600</div>
+        <div class="res-total" id="total">R 16 600</div>
         <div class="stack" id="stack" aria-hidden="true">
-          <span data-k="travel"></span><span data-k="stay"></span><span data-k="pmTime"></span><span data-k="office"></span><span data-k="leakage"></span>
+          <span data-k="travel"></span><span data-k="stay"></span><span data-k="office"></span>
         </div>
         <ul class="legend" id="legend">
           <li data-k="travel"><i></i>Travel<b>–</b></li>
           <li data-k="stay"><i></i>Accommodation<b>–</b></li>
-          <li data-k="pmTime"><i></i>PM's lost days<b>–</b></li>
           <li data-k="office"><i></i>Local office<b>–</b></li>
-          <li data-k="leakage"><i></i>Leakage<b>–</b></li>
         </ul>
 
         <div class="months">
@@ -174,18 +159,25 @@
           <input type="range" id="months" min="1" max="36" step="1">
         </div>
 
-        <div class="compare">
-          <div class="bar-row"><div class="lbl">Delivering remotely</div><div class="bar-track"><div class="bar-fill diy" id="barDiy"></div></div><div class="val" id="valDiy">–</div></div>
-          <div class="bar-row"><div class="lbl">Local partner <small>from</small></div><div class="bar-track"><div class="bar-fill local" id="barLocal"></div></div><div class="val" id="valLocal">–</div></div>
-        </div>
         <p class="verdict" id="verdict"></p>
+
+        <div class="risk">
+          <h3>What this number leaves out</h3>
+          <p>Having no one local is a risk in its own right, and it is usually the costly part:</p>
+          <ul>
+            <li>Municipal sign-offs and inspections that wait for your next visit</li>
+            <li>Subcontractors drifting between visits, with nobody checking quality</li>
+            <li>Defects and rework found weeks too late</li>
+            <li>Programme slips, penalties and a strained client relationship</li>
+          </ul>
+        </div>
 
         <div class="res-actions">
           <a class="btn btn-primary" id="emailNumbers" href="#">Email me these numbers</a>
           <a class="btn btn-wa" id="waNumbers" href="#" target="_blank" rel="noopener">Discuss on WhatsApp</a>
           <button type="button" class="btn btn-ghost-dark" id="shareBtn">Copy share link</button>
         </div>
-        <p class="mini fine">Excludes programme-delay penalties and client-relationship damage. Retainer figures excl. VAT; a formal quote follows scoping. The share link holds only these numbers.</p>
+        <p class="mini fine">Travel, accommodation and an optional local office only. Support is priced to your contract after a short scoping conversation. The share link holds only these numbers.</p>
       </div>
     </div>
   </div>
@@ -232,7 +224,7 @@
     <div class="sec-head reveal">
       <span class="kicker">Support scaled to your contract</span>
       <h2>How much of the ground game do you want off your desk?</h2>
-      <p class="sec-sub">We don't sell a fixed package off the shelf. Retainers start from R10 000 a month and scale with the delivery burden we carry — priced to your contract after a short scoping conversation.</p>
+      <p class="sec-sub">We don't sell a fixed package off the shelf. Support scales with the delivery burden we carry, and it is priced to your contract after a short scoping conversation.</p>
     </div>
     <div class="levels reveal">
       <div class="level-tabs" role="tablist" aria-label="Support levels">
@@ -312,7 +304,7 @@
       <div class="stats">
         <div><b data-since="2020">6</b><span>years on the Garden Route</span></div>
         <div><b>8</b><span>towns covered from George</span></div>
-        <div><b>R10k</b><span>retainers from, per month</span></div>
+        <div><b>1</b><span>senior, accountable contact for your contract</span></div>
       </div>
     </div>
     <div class="facts reveal">
