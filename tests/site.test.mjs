@@ -92,3 +92,9 @@ test('unknown pages get a real 404 page, and robots keep /health out of search',
   const robots = await readFile(join(site, 'robots.txt'), 'utf8');
   assert.match(robots, /Disallow: \/health/);
 });
+
+test('workflow has no one-line run: command with ": " inside (GitHub would ignore the whole file)', async () => {
+  const yml = await readFile(join(repo, '.github', 'workflows', 'ci.yml'), 'utf8');
+  const bad = yml.split('\n').filter(l => /^\s*(- )?run: (?![|>])/.test(l) && /run: .*: /.test(l));
+  assert.deepEqual(bad, []);
+});
