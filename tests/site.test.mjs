@@ -86,3 +86,9 @@ test('no secrets in the repo', async () => {
     for (const p of patterns) assert.doesNotMatch(text, p, `${relative(repo, f)} looks like it holds a secret`);
   }
 });
+
+test('unknown pages get a real 404 page, and robots keep /health out of search', async () => {
+  assert.ok(await exists(join(site, '404.html')), '404.html');
+  const robots = await readFile(join(site, 'robots.txt'), 'utf8');
+  assert.match(robots, /Disallow: \/health/);
+});
