@@ -1,7 +1,7 @@
 // Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
 import {
-  DEFAULTS, LOCAL_FROM, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  extraDaysFor, fromShareHash, rand, toShareHash,
+  DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
+  fromShareHash, rand, toShareHash,
 } from './calc.js';
 
 const CONTACT_EMAIL = 'mpheifferprojects@gmail.com';
@@ -98,14 +98,11 @@ function initReveal() {
 /* ---------- hero live estimate ---------- */
 function initHero() {
   const r = compute(DEFAULTS);
-  setTimeout(() => {
-    countTo($('#heroNum'), r.monthly, rand, 1400);
-    $('#heroBar').style.width = `${Math.max(4, (LOCAL_FROM / r.monthly) * 100)}%`;
-  }, reduced ? 0 : 700);
+  setTimeout(() => countTo($('#heroNum'), r.monthly, rand, 1400), reduced ? 0 : 700);
 }
 
 /* ---------- calculator ---------- */
-const FIELDS = ['flight', 'nights', 'nightRate', 'pmDays', 'pmRate', 'officeMonthly', 'officeSetup', 'contractVal', 'leakPct', 'months'];
+const FIELDS = ['flight', 'nights', 'nightRate', 'officeMonthly', 'officeSetup', 'months'];
 let state = { ...DEFAULTS };
 
 function chip(label, checked, onPick) {
@@ -131,9 +128,8 @@ function renderChips() {
   const o = OFFICES[state.office];
   const t = TOWNS[state.town];
   $('#officeHow').textContent = o ? `${o.how} · about ${rand(o.flight)} per visit` : '';
-  const extra = extraDaysFor(state.town);
   $('#townHow').textContent = t
-    ? (t.km ? `${t.muni} · ${t.km} km from George airport${extra ? `, +${extra} day per visit` : ''}` : `${t.muni} · next to the airport`)
+    ? (t.km ? `${t.muni} · ${t.km} km from George airport` : `${t.muni} · next to the airport`)
     : '';
   $$('#tripSeg button').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.trips) === state.trips)));
   if (focused) focused.querySelector('[aria-checked=true]')?.focus();
@@ -166,21 +162,11 @@ function update({ quiet = false } = {}) {
   }
   const m = r.inputs.months;
   $('#monthsOut').textContent = m;
-  const remote = r.overContract;
-  const local = r.localOverContract;
-  const max = Math.max(remote, local) || 1;
-  $('#barDiy').style.width = `${(remote / max) * 100}%`;
-  $('#barLocal').style.width = `${(local / max) * 100}%`;
-  countTo($('#valDiy'), remote);
-  countTo($('#valLocal'), local);
-
   const v = $('#verdict');
   const span = m === 1 ? 'a month' : `${m} months`;
-  if (r.saving > 0) {
-    v.innerHTML = `Over ${span}, remote delivery costs <b>${rand(remote)}</b>. Local support starts from <b>${rand(local)}</b> — up to <span class="save">${rand(r.savingOverContract)} (${r.savingPct}%)</span> back in your margin, before counting a single avoided penalty or programme slip.`;
-  } else {
-    v.innerHTML = `On these figures your distance cost is <b>${rand(r.monthly)}</b> a month — lean already. Local support from <b>${rand(LOCAL_FROM)}</b>/month is then about risk cover: municipal sign-offs, subcontractor quality and a senior presence your programme can lean on when something breaks.`;
-  }
+  v.innerHTML = r.monthly > 0
+    ? `Over ${span} that is <b>${rand(r.overContract)}</b> on getting someone senior to site, before any of the risks below.`
+    : 'No visits, no travel cost. But with no one senior on site at all, the risks below fall on your programme.';
 
   $('#emailNumbers').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My distance cost worksheet')}&body=${encodeURIComponent(emailBody(state))}`;
   const o = OFFICES[state.office];

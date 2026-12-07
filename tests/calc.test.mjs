@@ -1,20 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULTS, LOCAL_FROM, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  extraDaysFor, fromShareHash, rand, toShareHash,
+  DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
+  fromShareHash, rand, toShareHash,
 } from '../site/assets/js/calc.js';
 
-test('defaults match the worksheet that was live before the redesign (R72 600 a month)', () => {
+test('defaults: Johannesburg to George twice a month costs R16 600 in travel and stays', () => {
   const r = compute(DEFAULTS);
   assert.equal(r.lines.travel, 11000);
   assert.equal(r.lines.stay, 5600);
-  assert.equal(r.lines.pmTime, 26000);
   assert.equal(r.lines.office, 0);
-  assert.equal(r.lines.leakage, 30000);
-  assert.equal(r.monthly, 72600);
-  assert.equal(r.saving, 72600 - LOCAL_FROM);
-  assert.equal(r.overContract, 72600 * 12);
+  assert.deepEqual(Object.keys(r.lines), ['travel', 'stay', 'office']);
+  assert.equal(r.monthly, 16600);
+  assert.equal(r.overContract, 16600 * 12);
+});
+
+test('no price, PM day rate or leakage figure is offered any more', async () => {
+  const mod = await import('../site/assets/js/calc.js');
+  assert.equal(mod.LOCAL_FROM, undefined);
+  for (const k of ['pmDays', 'pmRate', 'contractVal', 'leakPct']) assert.ok(!(k in DEFAULTS), k);
+  assert.doesNotMatch(emailBody(DEFAULTS), /10 000|saving|leakage|PM's lost/i);
 });
 
 test('office overhead amortises set-up over 12 months only when switched on', () => {
@@ -24,35 +29,24 @@ test('office overhead amortises set-up over 12 months only when switched on', ()
 });
 
 test('bad or empty inputs never produce NaN or negative costs', () => {
-  const r = compute({ trips: 'x', flight: -500, nights: '', nightRate: null, pmDays: undefined, leakPct: 400, months: 0 });
+  const r = compute({ trips: 'x', flight: -500, nights: '', nightRate: null, months: 0 });
   for (const v of Object.values(r.lines)) assert.ok(Number.isFinite(v) && v >= 0);
-  assert.equal(r.inputs.leakPct, 100);
   assert.equal(r.inputs.months, 1);
-  assert.ok(Number.isFinite(r.savingPct));
+  assert.ok(Number.isFinite(r.monthly));
 });
 
-test('a lean worksheet reports a negative saving instead of a fake one', () => {
-  const r = compute({ ...DEFAULTS, trips: 0, contractVal: 0 });
-  assert.equal(r.monthly, 0);
-  assert.ok(r.saving < 0);
-  assert.equal(r.savingPct, 0);
+test('no visits means no travel cost', () => {
+  assert.equal(compute({ ...DEFAULTS, trips: 0 }).monthly, 0);
 });
 
 test('picking head office and town fills in travel figures and keeps the rest', () => {
-  const start = { ...DEFAULTS, trips: 4, pmRate: 8000 };
+  const start = { ...DEFAULTS, trips: 4, nightRate: 1800 };
   const r = applyPreset(start, 'cpt', 'plett');
   assert.equal(r.flight, OFFICES.cpt.flight);
   assert.equal(r.nights, OFFICES.cpt.nights);
-  assert.equal(r.pmDays, OFFICES.cpt.pmDays + extraDaysFor('plett'));
+  assert.equal(r.town, 'plett');
   assert.equal(r.trips, 4);
-  assert.equal(r.pmRate, 8000);
-});
-
-test('far towns add drive days, George adds none', () => {
-  assert.equal(extraDaysFor('george'), 0);
-  assert.equal(extraDaysFor('ladismith'), 0.5);
-  assert.ok(extraDaysFor('plett') >= extraDaysFor('knysna'));
-  assert.equal(extraDaysFor('nowhere'), 0);
+  assert.equal(r.nightRate, 1800);
 });
 
 test('every town has map coordinates and a municipality', () => {
@@ -69,6 +63,12 @@ test('share link round-trips the numbers and holds nothing else', () => {
   assert.doesNotMatch(hash, /@|name|phone|mail/i);
   assert.deepEqual(fromShareHash(hash), { ...DEFAULTS, ...inputs });
   assert.equal(toShareHash(DEFAULTS), '#cost');
+});
+
+test('old share links with removed figures still open', () => {
+  const r = fromShareHash('#cost?v=3&d=2&p=6500&c=1500000&l=2');
+  assert.equal(r.trips, 3);
+  assert.ok(!('pmRate' in r) && !('leakPct' in r));
 });
 
 test('share link ignores unknown places and junk', () => {
@@ -88,7 +88,8 @@ test('rand formats whole rands with non-breaking spaces', () => {
 
 test('email summary has the totals and blank lines for the visitor to fill in', () => {
   const body = emailBody(DEFAULTS);
-  assert.match(body, /TOTAL monthly cost of distance: R 72 600/);
+  assert.match(body, /TOTAL monthly cost of distance: R 16 600/);
+  assert.match(body, /risk of having no one local/);
   assert.match(body, /Head office: Johannesburg/);
   assert.match(body, /Name & role:$/m);
 });
