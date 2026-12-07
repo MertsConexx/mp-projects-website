@@ -224,6 +224,10 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--teal);height:24p
 .ticks li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2317A99B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .flex-note{margin-top:18px;background:var(--accent-soft);border-radius:var(--radius);padding:18px 22px;font-size:.92rem;color:var(--ink-soft)}
 .flex-note b{color:var(--ink)}
+.outsource{margin-top:12px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:18px 22px}
+.outsource p{margin:0;flex:1 1 420px;font-size:.92rem;color:var(--ink-soft)}
+.outsource b{color:var(--ink)}
+.outsource .btn{flex:none}
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;position:relative}
 .timeline::before{content:"";position:absolute;top:19px;left:20px;right:20px;height:2px;background:var(--line)}
 .timeline::after{content:"";position:absolute;top:19px;left:20px;right:20px;height:2px;background:var(--brand-grad);transform-origin:0 50%;transform:scaleX(var(--tl,0));transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
