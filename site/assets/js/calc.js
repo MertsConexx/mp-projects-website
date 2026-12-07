@@ -131,6 +131,31 @@ export function compute(raw) {
   };
 }
 
+/**
+ * Head office vs the local retainer, per month, on one rand scale.
+ * The retainer is a "from" price, so `localDearer` only says the starting price is higher;
+ * it never claims a saving the visitor hasn't been quoted.
+ */
+export function compare(raw) {
+  const r = compute(raw);
+  const m = r.inputs.months;
+  const remote = r.monthly;
+  const local = RETAINER_FROM;
+  return {
+    remote,
+    local,
+    remoteOver: r.overContract,
+    localOver: local * m,
+    gap: Math.abs(local - remote),
+    localDearer: local > remote,
+    hoursBack: r.travelHours.monthly,
+    visits: r.inputs.trips,
+    officeOn: r.inputs.officeOn,
+    months: m,
+    max: Math.max(remote, local),
+  };
+}
+
 /** Hours in words: "1 hour", "7,5 hours". */
 export function hrs(n) {
   const v = Number.isInteger(n) ? String(n) : String(n.toFixed(1)).replace('.', ',');

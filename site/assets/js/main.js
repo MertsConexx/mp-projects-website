@@ -1,6 +1,6 @@
 // Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
 import {
-  DEFAULTS, OFFICES, RETAINER_FROM, TOWNS, applyPreset, compute, emailBody,
+  DEFAULTS, OFFICES, RETAINER_FROM, TOWNS, applyPreset, compare, compute, emailBody,
   fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from './calc.js';
 
@@ -158,6 +158,59 @@ function syncFields() {
   $('#officeFields').hidden = !state.officeOn;
 }
 
+/* ---------- head office vs local retainer ---------- */
+let cmpTips = {};
+function renderCompare(r) {
+  const c = compare(state);
+  // Leave room for the value label at the end of the longer bar.
+  $('#cmpRemoteBar').style.width = `calc((100% - 110px) * ${c.max ? c.remote / c.max : 0})`;
+  $('#cmpLocalBar').style.width = `calc((100% - 110px) * ${c.max ? c.local / c.max : 0})`;
+  $('#cmpRemote').textContent = rand(c.remote);
+  $('#cmpLocal').innerHTML = `<small>from</small>${rand(c.local)}`;
+  $('#cmpChart').setAttribute('aria-label',
+    `Cost a month: from head office ${rand(c.remote)}, local retainer from ${rand(c.local)}.`);
+
+  const h = `<b>${hrs(c.hoursBack)}</b>`;
+  $('#cmpDiff').innerHTML = c.remote === 0
+    ? 'With no visits there is no travel cost, but also no one senior on site.'
+    : c.localDearer
+      ? `The retainer starts <b>${rand(c.gap)}</b> a month above flying in. For that you get someone on site every week and office space${c.hoursBack > 0 ? `, and the ${h} a month now lost to travel go into your project instead` : ''}.`
+      : `On these numbers, working from head office already costs <b>${rand(c.gap)}</b> a month more than the retainer's starting price${c.hoursBack > 0 ? `, and still loses ${h} a month to travel` : ''}.`;
+
+  const span = c.months === 1 ? '1 month' : `${c.months} months`;
+  $('#cmpOverLabel').textContent = `Over ${span}`;
+  $('#cmpT1a').textContent = rand(c.remote);
+  $('#cmpT1b').textContent = `from ${rand(c.local)}`;
+  $('#cmpT2a').textContent = rand(c.remoteOver);
+  $('#cmpT2b').textContent = `from ${rand(c.localOver)}`;
+  $('#cmpT3a').textContent = c.hoursBack > 0 ? hrs(c.hoursBack) : 'None';
+  $('#cmpT4a').textContent = c.visits === 1 ? '1 visit a month' : `${c.visits} visits a month`;
+  $('#cmpT5a').textContent = c.officeOn ? 'Extra, in the total' : 'Not included';
+
+  const L = r.lines;
+  cmpTips = {
+    remote: `<b>From head office: ${rand(c.remote)} a month</b><br>Flights ${rand(L.travel)} · Driving ${rand(L.drive)} · Accommodation ${rand(L.stay)}${L.office ? ` · Office ${rand(L.office)}` : ''}<br>${c.visits} visit${c.visits === 1 ? '' : 's'}, ${c.hoursBack > 0 ? hrs(c.hoursBack) : 'no hours'} travelling`,
+    local: `<b>Local retainer: from ${rand(c.local)} a month</b>, excl. VAT<br>Weekly hours on site, office space and travel included. Measured on outputs.`,
+  };
+}
+
+function initCompareTips() {
+  const chart = $('#cmpChart');
+  const tip = $('#cmpTip');
+  const show = row => {
+    tip.innerHTML = cmpTips[row.dataset.k] ?? '';
+    tip.hidden = false;
+    tip.style.top = `${chart.offsetHeight + 4}px`; // under both bars, so it never hides the other one
+  };
+  const hide = () => { tip.hidden = true; };
+  for (const row of $$('.cmp-row', chart)) {
+    row.addEventListener('mouseenter', () => show(row));
+    row.addEventListener('focus', () => show(row));
+    row.addEventListener('mouseleave', hide);
+    row.addEventListener('blur', hide);
+  }
+}
+
 function update({ quiet = false } = {}) {
   renderChips();
   const r = compute(state);
@@ -194,7 +247,9 @@ function update({ quiet = false } = {}) {
     $('#budgetBar').style.width = `${Math.min(100, (r.budgetPct / 10) * 100)}%`;
   }
 
-  $('#emailNumbers').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My distance cost worksheet')}&body=${encodeURIComponent(emailBody(state))}`;
+  renderCompare(r);
+
+  $('#emailNumbers').href =`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My distance cost worksheet')}&body=${encodeURIComponent(emailBody(state))}`;
   const o = OFFICES[state.office];
   const t = TOWNS[state.town];
   const wa = `Hi Merton, I ran the distance cost calculator: ${o?.name ?? 'our head office'} to a site in ${t?.name ?? 'the Garden Route'}, ${r.inputs.trips} visit(s) a month, about ${rand(r.monthly)} a month. I'd like to book a 20-minute discovery call.`;
@@ -336,6 +391,7 @@ initChrome();
 initReveal();
 initRetainer();
 initHero();
+initCompareTips();
 initCalc();
 initMap();
 initTabs();

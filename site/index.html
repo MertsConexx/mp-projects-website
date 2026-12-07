@@ -195,9 +195,35 @@
             <li>Your representative's hours in airports and on the road, not on your project</li>
           </ul>
         </div>
-        <div class="local-option">
+        <div class="compare" id="compare">
           <span class="lo-k">The local alternative</span>
-          <p><b>Basic monthly retainer from <span class="retainer-from">R 20 000</span> a month</b>, excl. VAT: set hours on your project every week, with office space and travel included, measured on outputs. <a href="#retainer">What's included →</a></p>
+          <h3>From head office, or local?</h3>
+          <p class="cmp-sub">Cost a month on the numbers above, against the <b>basic monthly retainer from <span class="retainer-from">R 20 000</span></b> excl. VAT.</p>
+          <div class="cmp-chart" id="cmpChart" role="img" aria-describedby="cmpTable">
+            <div class="cmp-row" data-k="remote" tabindex="0">
+              <span class="cmp-name">From head office</span>
+              <span class="cmp-track"><span class="cmp-bar" id="cmpRemoteBar"></span><b class="cmp-val" id="cmpRemote">–</b></span>
+            </div>
+            <div class="cmp-row" data-k="local" tabindex="0">
+              <span class="cmp-name">Local retainer</span>
+              <span class="cmp-track"><span class="cmp-bar" id="cmpLocalBar"></span><b class="cmp-val" id="cmpLocal">–</b></span>
+            </div>
+            <div class="cmp-tip" id="cmpTip" role="tooltip" hidden></div>
+          </div>
+          <p class="cmp-diff" id="cmpDiff"></p>
+          <table class="cmp-table" id="cmpTable">
+            <caption class="sr">Head office compared with a local retainer</caption>
+            <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">From head office</th><th scope="col">Local retainer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cost a month</th><td id="cmpT1a">–</td><td id="cmpT1b">–</td></tr>
+              <tr><th scope="row" id="cmpOverLabel">Over 12 months</th><td id="cmpT2a">–</td><td id="cmpT2b">–</td></tr>
+              <tr><th scope="row">Travel time a month</th><td id="cmpT3a">–</td><td>Local driving only</td></tr>
+              <tr><th scope="row">On site</th><td id="cmpT4a">–</td><td>Every week</td></tr>
+              <tr><th scope="row">Office space</th><td id="cmpT5a">–</td><td>Included</td></tr>
+              <tr><th scope="row">Paid for</th><td>Travel and time</td><td>Delivered outputs</td></tr>
+            </tbody>
+          </table>
+          <a class="cmp-link" href="#retainer">What the retainer includes →</a>
         </div>
 
 

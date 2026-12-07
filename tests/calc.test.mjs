@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULTS, OFFICES, RETAINER_FROM, SARS_PER_KM, TOWNS, applyPreset, compute, emailBody,
+  DEFAULTS, OFFICES, RETAINER_FROM, SARS_PER_KM, TOWNS, applyPreset, compare, compute, emailBody,
   fromShareHash, hrs, pct, rand, roadLeg, toShareHash,
 } from '../site/assets/js/calc.js';
 
@@ -161,4 +161,22 @@ test('basic retainer: one published price, from R20 000 a month excl. VAT', () =
   const body = emailBody(DEFAULTS);
   assert.match(body, /basic monthly retainer from R.20.000\/month excl\. VAT/);
   assert.doesNotMatch(body, /10.000/);
+});
+
+test('head office vs local: same monthly scale, honest about which costs more', () => {
+  const near = compare(DEFAULTS); // Johannesburg to George, twice a month: R 16 818
+  assert.equal(near.remote, compute(DEFAULTS).monthly);
+  assert.equal(near.local, RETAINER_FROM);
+  assert.equal(near.localDearer, true);
+  assert.equal(Math.round(near.gap), 20000 - 16818);
+  assert.equal(near.hoursBack, 17);
+  assert.equal(near.localOver, RETAINER_FROM * 12);
+  assert.equal(near.max, RETAINER_FROM);
+
+  // Four visits a month from Durban to Ladismith costs more than the retainer's starting price
+  const far = compare({ ...applyPreset(DEFAULTS, 'dbn', 'ladismith'), trips: 4 });
+  assert.equal(far.localDearer, false);
+  assert.equal(far.gap, far.remote - RETAINER_FROM);
+  assert.equal(far.max, far.remote);
+  assert.equal(compare({ ...DEFAULTS, trips: 0 }).remote, 0);
 });

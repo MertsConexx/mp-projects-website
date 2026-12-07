@@ -134,3 +134,11 @@ test('page script never treats a single $() element as a list (use $$() for that
   const bad = js.split('\n').filter(l => /(^|[^$\w])\$\([^()]*\)\.(forEach|map|filter|some|every)\b/.test(l));
   assert.deepEqual(bad, []);
 });
+
+test('the head office vs local chart has both bars, a table view and the retainer price', async () => {
+  const html = await readFile(join(site, 'index.html'), 'utf8');
+  const block = /<div class="compare" id="compare">([\s\S]*?)<a class="cmp-link"/.exec(html)?.[1] ?? '';
+  for (const id of ['cmpRemoteBar', 'cmpLocalBar', 'cmpTable', 'cmpTip', 'cmpDiff']) assert.ok(block.includes(`id="${id}"`), id);
+  assert.match(block, /class="retainer-from"/);
+  assert.match(block, /aria-describedby="cmpTable"/);
+});
