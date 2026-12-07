@@ -89,8 +89,8 @@ function initReveal() {
     io.observe(el);
   });
   // Safety net: never leave content hidden, e.g. after jumping straight to a section.
-  addEventListener('hashchange', () => $('.reveal').forEach(el => el.classList.add('in')));
-  setTimeout(() => $('.reveal:not(.in)').forEach(el => {
+  addEventListener('hashchange', () => $$('.reveal').forEach(el => el.classList.add('in')));
+  setTimeout(() => $$('.reveal:not(.in)').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
   }), 1500);
 }

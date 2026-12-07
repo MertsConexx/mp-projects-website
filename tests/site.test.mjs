@@ -109,3 +109,9 @@ test('every element the page script looks up by id exists on the home page', asy
   const missing = [...ids].filter(id => !html.includes(`id="${id}"`));
   assert.deepEqual(missing, []);
 });
+
+test('page script never treats a single $() element as a list (use $$() for that)', async () => {
+  const js = await readFile(join(site, 'assets', 'js', 'main.js'), 'utf8');
+  const bad = js.split('\n').filter(l => /(^|[^$\w])\$\([^()]*\)\.(forEach|map|filter|some|every)\b/.test(l));
+  assert.deepEqual(bad, []);
+});
