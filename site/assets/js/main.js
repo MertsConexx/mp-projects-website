@@ -1,0 +1,329 @@
+// Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
+import {
+  DEFAULTS, LOCAL_FROM, OFFICES, TOWNS, applyPreset, compute, emailBody,
+  extraDaysFor, fromShareHash, rand, toShareHash,
+} from './calc.js';
+
+const CONTACT_EMAIL = 'mpheifferprojects@gmail.com';
+const WHATSAPP = '27781740616';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVG = 'http://www.w3.org/2000/svg';
+
+/* ---------- animated numbers ---------- */
+const shown = new WeakMap();
+function countTo(el, to, fmt = rand, ms = 650) {
+  const from = shown.get(el) ?? 0;
+  shown.set(el, to);
+  if (reduced || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / ms);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (p < 1 && shown.get(el) === to) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- header, menu, progress, active section ---------- */
+function initChrome() {
+  const bar = $('#progress');
+  const top = $('#topbar');
+  const wa = $('.wa-float');
+  const hero = $('.hero');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.transform = `scaleX(${p})`;
+    top.classList.toggle('scrolled', h.scrollTop > 40);
+    wa.classList.toggle('show', h.scrollTop > hero.offsetHeight * 0.8);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const btn = $('#menuBtn');
+  const nav = $('#nav');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  });
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
+  });
+
+  const links = new Map($$('nav a[href^="#"]').map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach(a => a.classList.remove('on'));
+      links.get(e.target.id)?.classList.add('on');
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+}
+
+/* ---------- reveal on scroll ---------- */
+function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      if (e.target.classList.contains('timeline')) e.target.style.setProperty('--tl', '1');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
+    io.observe(el);
+  });
+  // Safety net: never leave content hidden, e.g. after jumping straight to a section.
+  addEventListener('hashchange', () => $('.reveal').forEach(el => el.classList.add('in')));
+  setTimeout(() => $('.reveal:not(.in)').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+  }), 1500);
+}
+
+/* ---------- hero live estimate ---------- */
+function initHero() {
+  const r = compute(DEFAULTS);
+  setTimeout(() => {
+    countTo($('#heroNum'), r.monthly, rand, 1400);
+    $('#heroBar').style.width = `${Math.max(4, (LOCAL_FROM / r.monthly) * 100)}%`;
+  }, reduced ? 0 : 700);
+}
+
+/* ---------- calculator ---------- */
+const FIELDS = ['flight', 'nights', 'nightRate', 'pmDays', 'pmRate', 'officeMonthly', 'officeSetup', 'contractVal', 'leakPct', 'months'];
+let state = { ...DEFAULTS };
+
+function chip(label, checked, onPick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.setAttribute('role', 'radio');
+  b.setAttribute('aria-checked', String(checked));
+  b.textContent = label;
+  b.addEventListener('click', onPick);
+  return b;
+}
+
+function renderChips() {
+  // Keep keyboard focus on the chosen chip when the chips are redrawn.
+  const focused = document.activeElement?.closest?.('.chips');
+  const oc = $('#officeChips');
+  oc.replaceChildren(...Object.entries(OFFICES).map(([k, o]) =>
+    chip(o.name, state.office === k, () => setPlace(k, state.town))));
+  const tc = $('#townChips');
+  tc.replaceChildren(...Object.entries(TOWNS).map(([k, t]) =>
+    chip(t.name, state.town === k, () => setPlace(state.office, k))));
+  const o = OFFICES[state.office];
+  const t = TOWNS[state.town];
+  $('#officeHow').textContent = o ? `${o.how} · about ${rand(o.flight)} per visit` : '';
+  const extra = extraDaysFor(state.town);
+  $('#townHow').textContent = t
+    ? (t.km ? `${t.muni} · ${t.km} km from George airport${extra ? `, +${extra} day per visit` : ''}` : `${t.muni} · next to the airport`)
+    : '';
+  $$('#tripSeg button').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.trips) === state.trips)));
+  if (focused) focused.querySelector('[aria-checked=true]')?.focus();
+}
+
+function setPlace(office, town) {
+  state = applyPreset(state, office, town);
+  syncFields();
+  update();
+}
+
+function syncFields() {
+  for (const f of FIELDS) { const el = document.getElementById(f); if (el) el.value = state[f]; }
+  $('#officeOn').checked = state.officeOn;
+  $('#officeFields').hidden = !state.officeOn;
+}
+
+function update({ quiet = false } = {}) {
+  renderChips();
+  const r = compute(state);
+  countTo($('#total'), r.monthly);
+  for (const [k, v] of Object.entries(r.lines)) {
+    const amt = $(`.amt[data-line="${k}"]`);
+    if (amt) amt.textContent = rand(v);
+    const seg = $(`#stack span[data-k="${k}"]`);
+    seg.style.width = r.monthly ? `${(v / r.monthly) * 100}%` : '0';
+    const li = $(`#legend li[data-k="${k}"]`);
+    li.querySelector('b').textContent = rand(v);
+    li.classList.toggle('zero', v === 0);
+  }
+  const m = r.inputs.months;
+  $('#monthsOut').textContent = m;
+  const remote = r.overContract;
+  const local = r.localOverContract;
+  const max = Math.max(remote, local) || 1;
+  $('#barDiy').style.width = `${(remote / max) * 100}%`;
+  $('#barLocal').style.width = `${(local / max) * 100}%`;
+  countTo($('#valDiy'), remote);
+  countTo($('#valLocal'), local);
+
+  const v = $('#verdict');
+  const span = m === 1 ? 'a month' : `${m} months`;
+  if (r.saving > 0) {
+    v.innerHTML = `Over ${span}, remote delivery costs <b>${rand(remote)}</b>. Local support starts from <b>${rand(local)}</b> — up to <span class="save">${rand(r.savingOverContract)} (${r.savingPct}%)</span> back in your margin, before counting a single avoided penalty or programme slip.`;
+  } else {
+    v.innerHTML = `On these figures your distance cost is <b>${rand(r.monthly)}</b> a month — lean already. Local support from <b>${rand(LOCAL_FROM)}</b>/month is then about risk cover: municipal sign-offs, subcontractor quality and a senior presence your programme can lean on when something breaks.`;
+  }
+
+  $('#emailNumbers').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My distance cost worksheet')}&body=${encodeURIComponent(emailBody(state))}`;
+  const o = OFFICES[state.office];
+  const t = TOWNS[state.town];
+  const wa = `Hi Merton, I ran the distance cost calculator: ${o?.name ?? 'our head office'} to a site in ${t?.name ?? 'the Garden Route'}, ${r.inputs.trips} visit(s) a month, about ${rand(r.monthly)} a month. I'd like to book a 20-minute discovery call.`;
+  $('#waNumbers').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(wa)}`;
+
+  if (!quiet && location.hash.startsWith('#cost')) history.replaceState(null, '', toShareHash(state));
+}
+
+function initCalc() {
+  if (location.hash.startsWith('#cost?')) {
+    state = fromShareHash(location.hash);
+    $('#sheet').open = true;
+  }
+  syncFields();
+
+  $$('#tripSeg button').forEach(b => b.addEventListener('click', () => { state.trips = Number(b.dataset.trips); update(); }));
+  for (const f of FIELDS) {
+    const el = document.getElementById(f);
+    el.addEventListener('input', () => { state[f] = el.value === '' ? 0 : Number(el.value); update(); });
+  }
+  $('#officeOn').addEventListener('change', e => { state.officeOn = e.target.checked; $('#officeFields').hidden = !state.officeOn; update(); });
+  $('#resetBtn').addEventListener('click', () => { state = { ...DEFAULTS }; syncFields(); update(); toast('Back to the estimates'); });
+  $('#shareBtn').addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}${toShareHash(state)}`;
+    try { await navigator.clipboard.writeText(url); toast('Link copied: it holds only these numbers'); }
+    catch { prompt('Copy this link:', url); }
+  });
+  update({ quiet: true });
+  if (location.hash.startsWith('#cost?')) setTimeout(() => $('#cost').scrollIntoView(), 50);
+  // A share link opened while the page is already loaded.
+  addEventListener('hashchange', () => {
+    if (!location.hash.startsWith('#cost?')) return;
+    state = fromShareHash(location.hash);
+    $('#sheet').open = true;
+    syncFields();
+    update({ quiet: true });
+  });
+}
+
+/* ---------- corridor map ---------- */
+function initMap() {
+  const links = $('#mapLinks');
+  const towns = $('#mapTowns');
+  const home = TOWNS.george;
+  const nodes = new Map();
+  for (const [k, t] of Object.entries(TOWNS)) {
+    if (k !== 'george') {
+      const p = document.createElementNS(SVG, 'path');
+      const mx = (home.x + t.x) / 2;
+      const my = (home.y + t.y) / 2 - Math.abs(t.x - home.x) * 0.12 - 10;
+      p.setAttribute('d', `M${home.x} ${home.y} Q${mx} ${my} ${t.x} ${t.y}`);
+      p.setAttribute('class', 'link');
+      p.dataset.k = k;
+      links.append(p);
+    }
+    const g = document.createElementNS(SVG, 'g');
+    g.setAttribute('class', `town${k === 'george' ? ' home' : ''}`);
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', `${t.name}, ${t.muni}${t.km ? `, about ${t.km} km from George` : ''}`);
+    const ring = document.createElementNS(SVG, 'circle');
+    Object.entries({ cx: t.x, cy: t.y, r: 22, class: 'ring' }).forEach(([a, v]) => ring.setAttribute(a, v));
+    const core = document.createElementNS(SVG, 'circle');
+    Object.entries({ cx: t.x, cy: t.y, r: k === 'george' ? 10 : 7, class: 'core' }).forEach(([a, v]) => core.setAttribute(a, v));
+    const label = document.createElementNS(SVG, 'text');
+    const below = t.y < 200 || k === 'wilderness' || k === 'plett';
+    label.setAttribute('x', t.x);
+    label.setAttribute('y', below ? t.y + 30 : t.y - 18);
+    label.setAttribute('text-anchor', t.x < 160 ? 'start' : t.x > 760 ? 'end' : 'middle');
+    if (t.x < 160) label.setAttribute('x', t.x - 10);
+    if (t.x > 760) label.setAttribute('x', t.x + 14);
+    label.textContent = t.name;
+    g.append(ring, core, label);
+    const pick = () => select(k);
+    g.addEventListener('click', pick);
+    g.addEventListener('mouseenter', pick);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    towns.append(g);
+    nodes.set(k, g);
+  }
+  let current = 'george';
+  function select(k) {
+    current = k;
+    const t = TOWNS[k];
+    nodes.forEach((g, key) => g.classList.toggle('on', key === k));
+    $$('.link', links).forEach(p => p.classList.toggle('on', p.dataset.k === k));
+    $('#mcName').textContent = t.name;
+    $('#mcMuni').textContent = t.muni;
+    $('#mcKm').textContent = t.km ? `≈ ${t.km} km` : 'Home base';
+    $('#mcMin').textContent = t.min ? (t.min >= 60 ? `≈ ${Math.floor(t.min / 60)} h ${t.min % 60 ? `${t.min % 60} min` : ''}`.trim() : `≈ ${t.min} min`) : '–';
+  }
+  $('#mcCost').addEventListener('click', () => {
+    setPlace(state.office, current);
+    $('#cost').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
+  select('george');
+}
+
+/* ---------- support level tabs ---------- */
+function initTabs() {
+  const tabs = $$('.level-tabs [role=tab]');
+  const ink = $('.tab-ink');
+  const show = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    ink.style.transform = `translateX(${i * 100}%)`;
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') show((i - 1 + tabs.length) % tabs.length, true);
+    });
+  });
+}
+
+/* ---------- years in business ---------- */
+function initYears() {
+  const el = $('[data-since]');
+  if (!el) return;
+  const start = new Date(Number(el.dataset.since), 8, 1); // September
+  const years = Math.floor((Date.now() - start) / (365.25 * 864e5));
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    shown.set(el, 0);
+    countTo(el, years, n => String(Math.round(n)), 900);
+    io.disconnect();
+  });
+  el.textContent = String(years);
+  io.observe(el);
+}
+
+initChrome();
+initReveal();
+initHero();
+initCalc();
+initMap();
+initTabs();
+initYears();
