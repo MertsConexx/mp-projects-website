@@ -1,0 +1,15 @@
+{
+  "name": "mp-projects-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing website for MP Project Management (Pty) Ltd, George. Static site on Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

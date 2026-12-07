@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Project Management — Associate Panel</title>
+<meta name="description" content="Join the MP Project Management associate panel — PMs, engineers, quantity surveyors and project admin for Garden Route delivery work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F6FB; --card:#FFFFFF; --ink:#161B2C; --ink-soft:#4C5670;
+    --line:#D2DAE8; --line-soft:#E5EAF3; --accent:#17A99B; --accent-soft:#DFF3F0;
+    --green-deep:#1B2348; --good:#149C82; --brand-grad:linear-gradient(100deg,#4F5BE8 0%,#21B6A8 100%);
+    --display:'Bricolage Grotesque',sans-serif; --body:'Spline Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  .slogan-band{background:var(--brand-grad);color:#fff;text-align:center;font-weight:600;font-size:.78rem;letter-spacing:.14em;padding:8px 14px}
+  .topbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+  .brand{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;display:flex;align-items:center;gap:11px}
+  .brand small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .top-contact{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);text-align:right}
+  .top-contact a{text-decoration:none}
+  .top-contact a:hover{color:var(--accent)}
+
+  .hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4F5BE8;font-weight:600;margin-bottom:18px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:1.07;letter-spacing:-.02em;max-width:20ch}
+  h1 em{font-style:normal;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin-top:22px;max-width:58ch;color:var(--ink-soft);font-size:1.05rem}
+  .hero-actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:.92rem;padding:13px 22px;border-radius:6px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn-primary{background:var(--brand-grad);color:#fff}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(33,182,168,.35)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  .sec{padding:58px 0;border-bottom:1px solid var(--line)}
+  .sec h2{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.01em;max-width:32ch}
+  .sec-sub{margin-top:10px;color:var(--ink-soft);max-width:60ch}
+
+  .disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .disc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .disc .tag{font-family:var(--mono);font-size:.66rem;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:10px;padding-top:10px;border-top:2px solid var(--ink)}
+  .disc h3{font-weight:600;font-size:.98rem;margin-bottom:5px}
+  .disc p{font-size:.83rem;color:var(--ink-soft)}
+  @media(max-width:900px){.disc-grid{grid-template-columns:1fr 1fr}}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+  .step .n{font-family:var(--mono);font-size:.72rem;color:var(--accent);font-weight:600;display:block;margin-bottom:8px}
+  .step h3{font-size:.98rem;font-weight:600;margin-bottom:5px}
+  .step p{font-size:.86rem;color:var(--ink-soft)}
+  @media(max-width:820px){.steps,.disc-grid{grid-template-columns:1fr}}
+
+  .terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+  .term .tag{font-family:var(--mono);font-size:.7rem;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:10px;padding-top:10px;border-top:2px solid var(--ink)}
+  .term h3{font-weight:600;font-size:.98rem;margin-bottom:6px}
+  .term p{font-size:.9rem;color:var(--ink-soft)}
+  .term p b{color:var(--ink)}
+  @media(max-width:820px){.terms-grid{grid-template-columns:1fr}}
+
+  .cta{padding:64px 0}
+  .cta-card{background:var(--green-deep);color:#EAF0FB;border-radius:12px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .cta-card h2{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.01em;max-width:26ch}
+  .cta-card p{margin-top:10px;color:#9AA8CF;font-size:.92rem;max-width:46ch}
+  .cta-contact{font-family:var(--mono);font-size:.85rem;margin-top:14px;color:#EAF0FB}
+  .cta-contact a{text-decoration:underline;text-underline-offset:3px}
+  .cta-contact a:hover{color:var(--accent)}
+  footer{padding:26px 0;font-size:.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="slogan-band">Where Ideas Meet Implementation</div>
+<div class="topbar"><div class="wrap topbar-inner">
+  <div class="brand">
+    <img src="data:image/png;base64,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" alt="MP logo" style="height:30px;width:auto">
+    <span>MP Project Management (Pty) Ltd<small>Associate panel · George, Garden Route</small></span>
+  </div>
+  <div class="top-contact"><a href="/">← Main site</a></div>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Associate panel · project delivery professionals</div>
+  <h1>Good work comes in. We bring in <em>good people.</em></h1>
+  <p>MP Project Management wins and holds the client relationship on Garden Route contracts — then needs experienced professionals to deliver defined scopes on the ground. We're building a standing panel of associates we call on as work lands: project and contracts managers, engineers, quantity surveyors, legal and contracts specialists, project administrators — and any professional whose skill helps deliver a contract in this region.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#join">Join the panel</a>
+    <a class="btn btn-ghost" href="#how">How it works</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>The professionals we call on</h2>
+  <p class="sec-sub">These are the disciplines we draw on most — but the panel is open. If you're a professional who can deliver on a Garden Route contract, register, whatever your field.</p>
+  <div class="disc-grid">
+    <div class="disc"><span class="tag">PM</span><h3>Project &amp; contracts managers</h3><p>Site, contract and programme managers who coordinate subcontractors, hold a schedule and keep a municipal client informed.</p></div>
+    <div class="disc"><span class="tag">Eng</span><h3>Engineers</h3><p>Civil, structural, electrical and mechanical — for supervision, inspections and technical sign-off support.</p></div>
+    <div class="disc"><span class="tag">QS</span><h3>Quantity surveyors</h3><p>Measurement, valuations, claims and final accounts on construction and infrastructure contracts.</p></div>
+    <div class="disc"><span class="tag">Legal</span><h3>Contracts &amp; legal</h3><p>LLB and contracts professionals for contract review, claims support, compliance and dispute avoidance on tendered work.</p></div>
+    <div class="disc"><span class="tag">Admin</span><h3>Project administrators</h3><p>Document control, reporting, compliance packs and the paperwork that keeps a contract audit-ready.</p></div>
+    <div class="disc"><span class="tag">+ You</span><h3>Other professionals</h3><p>Health &amp; safety, environmental, finance, community liaison — if your skill helps deliver a contract on the ground, we want to know you.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <h2>How the panel works</h2>
+  <div class="steps">
+    <div class="step"><span class="n">01 · Register</span><h3>Tell us your discipline</h3><p>Send your discipline, the areas you cover and a short line on your experience. We add you to the panel — no cost, no exclusivity.</p></div>
+    <div class="step"><span class="n">02 · We call when work fits</span><h3>Scoped, paid engagements</h3><p>When a contract needs your discipline, we approach you with a defined scope, timeline and fee. You accept or decline each one freely.</p></div>
+    <div class="step"><span class="n">03 · You deliver, we coordinate</span><h3>You focus on the work</h3><p>MP holds the client relationship and coordination; you deliver your scope. Clear brief in, clear output out.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>What working with us means</h2>
+  <div class="terms-grid">
+    <div class="term">
+      <span class="tag">The deal</span>
+      <h3>Straight and defined</h3>
+      <p>Every engagement has a <b>written scope, timeline and fee agreed up front</b>. You're paid on delivery of the output, same principle we hold with our own clients. No open-ended time, no surprises.</p>
+    </div>
+    <div class="term">
+      <span class="tag">The relationship</span>
+      <h3>A panel, not a payroll</h3>
+      <p>You stay independent. Joining the panel means you're <b>on the list we call first</b> when relevant work lands on the Garden Route — you're never obligated to take an engagement, and you're free to work elsewhere. <b>MP holds the client relationship</b>; we bring the contract to you, so you focus on delivery, not chasing work.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta" id="join"><div class="wrap">
+  <div class="cta-card">
+    <div>
+      <h2>Register for the associate panel.</h2>
+      <p>Send your profession, coverage area, indicative rate and availability — WhatsApp is quickest, or email if you prefer. We hold your details privately and reach out when work fits your discipline. Your details are never shared publicly or passed to clients — we bring the work to you.</p>
+      <div class="cta-contact"><a href="mailto:mpheifferprojects@gmail.com">mpheifferprojects@gmail.com</a> · <a href="tel:+27781740616">+27 78 174 0616</a></div>
+    </div>
+    <a class="btn btn-primary" href="https://wa.me/27781740616?text=Hi%20Merton%2C%20I%27d%20like%20to%20join%20the%20MP%20Project%20Management%20associate%20panel.%0AName%3A%20%0AMy%20profession%2Fdiscipline%3A%20%0AAreas%20I%20cover%3A%20%0AYears%20of%20experience%3A%20%0AIndicative%20rate%3A%20%0AAvailability%3A%20%0AContact%20number%3A%20" target="_blank" rel="noopener">Register on WhatsApp</a>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <span>MP Project Management (Pty) Ltd · Reg 2020/695710/07 · George · Garden Route &amp; Klein Karoo</span>
+  <span><a href="/">← Back to main site</a></span>
+</footer></div>
+
+</body>
+</html>
