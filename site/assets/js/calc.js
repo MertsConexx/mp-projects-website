@@ -1,6 +1,12 @@
 // Distance cost calculator: pure functions and reference data, no DOM.
 // Tested in tests/calc.test.mjs. All figures are estimates a visitor can change.
 
+/**
+ * Basic monthly retainer: the one published price (owner, 7 Dec 2026), per month,
+ * excl. VAT. Includes set weekly hours, office space and travel; measured on outputs.
+ */
+export const RETAINER_FROM = 20000;
+
 /** SARS prescribed rate per kilometre, 2026/27 tax year (from 1 March 2026). */
 export const SARS_PER_KM = 4.95;
 
@@ -125,6 +131,31 @@ export function compute(raw) {
   };
 }
 
+/**
+ * Head office vs the local retainer, per month, on one rand scale.
+ * The retainer is a "from" price, so `localDearer` only says the starting price is higher;
+ * it never claims a saving the visitor hasn't been quoted.
+ */
+export function compare(raw) {
+  const r = compute(raw);
+  const m = r.inputs.months;
+  const remote = r.monthly;
+  const local = RETAINER_FROM;
+  return {
+    remote,
+    local,
+    remoteOver: r.overContract,
+    localOver: local * m,
+    gap: Math.abs(local - remote),
+    localDearer: local > remote,
+    hoursBack: r.travelHours.monthly,
+    visits: r.inputs.trips,
+    officeOn: r.inputs.officeOn,
+    months: m,
+    max: Math.max(remote, local),
+  };
+}
+
 /** Hours in words: "1 hour", "7,5 hours". */
 export function hrs(n) {
   const v = Number.isInteger(n) ? String(n) : String(n.toFixed(1)).replace('.', ',');
@@ -199,6 +230,9 @@ export function emailBody(inputs) {
     ...(r.budgetPct !== null
       ? [`Project budget: ${rand(i.budget)}. Distance cost is ${pct(r.budgetPct)} of it.`]
       : []),
+    `Local alternative: basic monthly retainer from ${rand(RETAINER_FROM)}/month excl. VAT,`,
+    'with set weekly hours, office space and travel included, measured on outputs.',
+    '',
     'Not counted: the risk of having no one local between visits (missed',
     'sign-offs, subcontractor drift, rework, delays and penalties).',
     '',

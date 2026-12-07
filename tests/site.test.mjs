@@ -94,6 +94,18 @@ test('the associate panel page is gone and nothing links to it', async () => {
   }
 });
 
+test('the basic retainer card shows the one price, the same as calc.js', async () => {
+  const html = await readFile(join(site, 'index.html'), 'utf8');
+  const { RETAINER_FROM, rand } = await import('../site/assets/js/calc.js');
+  const shown = [...html.matchAll(/class="retainer-from">([^<]+)</g)].map(m => m[1]);
+  assert.equal(shown.length, 2, 'support card and calculator');
+  const norm = t => t.replace(/\s/g, ' ');
+  for (const v of shown) assert.equal(norm(v), norm(rand(RETAINER_FROM)));
+  assert.match(html, /id="retainer"[\s\S]*excl\. VAT/);
+  for (const item of ['Office space included', 'Travel to site included', 'not timesheets']) assert.ok(html.includes(item), item);
+  assert.doesNotMatch(html, /R\s?10[\s ]?000|R10k/);
+});
+
 test('unknown pages get a real 404 page, and robots keep /health out of search', async () => {
   assert.ok(await exists(join(site, '404.html')), '404.html');
   const robots = await readFile(join(site, 'robots.txt'), 'utf8');
@@ -121,4 +133,12 @@ test('page script never treats a single $() element as a list (use $$() for that
   const js = await readFile(join(site, 'assets', 'js', 'main.js'), 'utf8');
   const bad = js.split('\n').filter(l => /(^|[^$\w])\$\([^()]*\)\.(forEach|map|filter|some|every)\b/.test(l));
   assert.deepEqual(bad, []);
+});
+
+test('the head office vs local chart has both bars, a table view and the retainer price', async () => {
+  const html = await readFile(join(site, 'index.html'), 'utf8');
+  const block = /<div class="compare" id="compare">([\s\S]*?)<a class="cmp-link"/.exec(html)?.[1] ?? '';
+  for (const id of ['cmpRemoteBar', 'cmpLocalBar', 'cmpTable', 'cmpTip', 'cmpDiff']) assert.ok(block.includes(`id="${id}"`), id);
+  assert.match(block, /class="retainer-from"/);
+  assert.match(block, /aria-describedby="cmpTable"/);
 });
