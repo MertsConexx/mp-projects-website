@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  fromShareHash, rand, toShareHash,
+  fromShareHash, pct, rand, toShareHash,
 } from '../site/assets/js/calc.js';
 
 test('defaults: Johannesburg to George twice a month costs R16 600 in travel and stays', () => {
@@ -33,6 +33,23 @@ test('bad or empty inputs never produce NaN or negative costs', () => {
   for (const v of Object.values(r.lines)) assert.ok(Number.isFinite(v) && v >= 0);
   assert.equal(r.inputs.months, 1);
   assert.ok(Number.isFinite(r.monthly));
+});
+
+test('project budget: distance cost over the contract as a share of it', () => {
+  const r = compute({ ...DEFAULTS, budget: 7500000 });
+  assert.equal(r.overContract, 199200);
+  assert.equal(r.budgetPct, 2.7); // 199 200 / 7 500 000 = 2.656%
+  assert.equal(pct(r.budgetPct), '2,7%');
+  assert.equal(compute(DEFAULTS).budgetPct, null);
+  assert.equal(compute({ ...DEFAULTS, budget: -5 }).budgetPct, null);
+});
+
+test('budget goes in the email and the share link as a plain number', () => {
+  const inputs = { ...DEFAULTS, budget: 7500000 };
+  assert.match(emailBody(inputs), /Project budget: R.7.500.000\. Distance cost is 2,7% of it\./);
+  assert.doesNotMatch(emailBody(DEFAULTS), /Project budget/);
+  assert.equal(toShareHash(inputs), '#cost?b=7500000');
+  assert.equal(fromShareHash('#cost?b=7500000').budget, 7500000);
 });
 
 test('no visits means no travel cost', () => {

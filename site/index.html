@@ -112,6 +112,14 @@
             <button type="button" role="radio" data-trips="4">Weekly</button>
           </div>
         </fieldset>
+        <fieldset class="pick">
+          <legend><span class="step">4</span> What is your total project budget? <small class="opt">optional</small></legend>
+          <div class="budget-in">
+            <span>R</span>
+            <input type="number" id="budget" min="0" step="100000" inputmode="numeric" placeholder="e.g. 7500000" aria-label="Total project budget in rand">
+          </div>
+          <p class="hint">Shows what distance costs you as a share of your budget. Excl. VAT is fine.</p>
+        </fieldset>
 
         <details class="sheet" id="sheet">
           <summary><span>Adjust the numbers</span><small>the full worksheet, line by line</small></summary>
@@ -160,6 +168,13 @@
         </div>
 
         <p class="verdict" id="verdict"></p>
+
+        <div class="budget-share" id="budgetShare">
+          <div class="bs-pct" id="budgetPct">–</div>
+          <p id="budgetText">Add your project budget in step 4 to see what distance costs as a share of it.</p>
+          <div class="bs-bar" aria-hidden="true"><span id="budgetBar"></span></div>
+          <div class="bs-scale" aria-hidden="true"><span>0%</span><span>5%</span><span>10% of budget</span></div>
+        </div>
 
         <div class="risk">
           <h3>What this number leaves out</h3>

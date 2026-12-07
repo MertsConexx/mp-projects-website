@@ -1,7 +1,7 @@
 // Page behaviour: calculator, corridor map, support tabs, menu and scroll effects.
 import {
   DEFAULTS, OFFICES, TOWNS, applyPreset, compute, emailBody,
-  fromShareHash, rand, toShareHash,
+  fromShareHash, pct, rand, toShareHash,
 } from './calc.js';
 
 const CONTACT_EMAIL = 'mpheifferprojects@gmail.com';
@@ -102,7 +102,7 @@ function initHero() {
 }
 
 /* ---------- calculator ---------- */
-const FIELDS = ['flight', 'nights', 'nightRate', 'officeMonthly', 'officeSetup', 'months'];
+const FIELDS = ['flight', 'nights', 'nightRate', 'officeMonthly', 'officeSetup', 'months', 'budget'];
 let state = { ...DEFAULTS };
 
 function chip(label, checked, onPick) {
@@ -142,7 +142,10 @@ function setPlace(office, town) {
 }
 
 function syncFields() {
-  for (const f of FIELDS) { const el = document.getElementById(f); if (el) el.value = state[f]; }
+  for (const f of FIELDS) {
+    const el = document.getElementById(f);
+    if (el) el.value = f === 'budget' && !state.budget ? '' : state[f]; // empty budget shows the example
+  }
   $('#officeOn').checked = state.officeOn;
   $('#officeFields').hidden = !state.officeOn;
 }
@@ -167,6 +170,18 @@ function update({ quiet = false } = {}) {
   v.innerHTML = r.monthly > 0
     ? `Over ${span} that is <b>${rand(r.overContract)}</b> on getting someone senior to site, before any of the risks below.`
     : 'No visits, no travel cost. But with no one senior on site at all, the risks below fall on your programme.';
+
+  const share = $('#budgetShare');
+  share.classList.toggle('empty', r.budgetPct === null);
+  if (r.budgetPct === null) {
+    $('#budgetPct').textContent = '%';
+    $('#budgetText').textContent = 'Add your project budget in step 4 to see what distance costs as a share of it.';
+  } else {
+    $('#budgetPct').textContent = pct(r.budgetPct);
+    $('#budgetText').innerHTML = `of your <b>${rand(r.inputs.budget)}</b> budget goes on getting someone senior to site over ${span}, before the cost of any of the risks below.`;
+    // The bar fills to 10% of the budget: a distance cost that large already sinks most margins.
+    $('#budgetBar').style.width = `${Math.min(100, (r.budgetPct / 10) * 100)}%`;
+  }
 
   $('#emailNumbers').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My distance cost worksheet')}&body=${encodeURIComponent(emailBody(state))}`;
   const o = OFFICES[state.office];
